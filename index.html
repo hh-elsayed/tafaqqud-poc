@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المحطة 1: التفقّد — نموذج أولي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+<style>
+:root{--ink:#16212B;--body:#3D4A56;--mute:#6A7783;--bg:#F5F6F8;--card:#FFFFFF;--line:#DDE2E7;--teal:#0E5E57;--teal2:#E3F1EF;--amber:#B87400;--amber2:#FFF3D6;--red:#A93A2B;--red2:#FBE9E5;--green:#1F7A4D;--green2:#E4F3EA;
+--head:'Readex Pro','Segoe UI',Tahoma,sans-serif;--sans:'IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:var(--sans);color:var(--body);background:var(--bg);line-height:1.8;font-size:17px;-webkit-tap-highlight-color:transparent}
+button{font-family:inherit;font-size:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+h1,h2,h3,p{margin:0}
+img{display:block;max-width:100%}
+.app{min-height:100%;display:flex;flex-direction:column}
+.top{background:var(--ink);color:#fff;padding:10px 24px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:20}
+.top h1{font-family:var(--head);font-size:19px;font-weight:600;white-space:nowrap}
+.chain{display:flex;gap:4px}
+.chain i{width:26px;height:8px;border-radius:4px;background:#3A4958;transition:background .6s}
+.chain i.on{background:#3FB8A9}
+.top .sp{flex:1}
+.top a{color:#fff;font-size:14px;font-weight:500;text-decoration:none;border:1px solid #4B5B6A;border-radius:8px;padding:4px 12px;white-space:nowrap}
+.tag{font-size:13px;font-weight:600;color:var(--ink);background:#F2C55C;padding:2px 12px;border-radius:20px;white-space:nowrap}
+.steps{background:#fff;border-bottom:1px solid var(--line);display:flex;gap:4px;padding:8px 24px;overflow-x:auto}
+.steps button{flex:1;min-width:0;background:transparent;border:0;border-bottom:3px solid var(--line);color:var(--mute);padding:4px 6px 6px;text-align:start;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.steps button.done{border-color:#8CCBC3;color:var(--body)}
+.steps button.cur{border-color:var(--teal);color:var(--ink);font-weight:600}
+.steps button:disabled{cursor:default}
+.steps small{font-size:12px;margin-inline-start:6px;font-weight:400}
+
+main{flex:1;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;padding:24px;max-width:1360px;width:100%;margin:0 auto;align-items:start}
+.media{position:sticky;top:112px;min-width:0}
+.photo{position:relative;border-radius:16px;overflow:hidden;background:#C9D1D8;aspect-ratio:16/9}
+.photo img{width:100%;height:100%;object-fit:cover}
+.photo.freeze img{filter:grayscale(1) brightness(.75)}
+.photo .badge{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.photo .badge span{background:#F2C55C;color:var(--ink);font-weight:700;font-family:var(--head);padding:8px 22px;border-radius:24px}
+.photo .ai{position:absolute;inset-inline-start:10px;bottom:10px;background:rgba(22,33,43,.78);color:#fff;font-size:12px;padding:1px 10px;border-radius:20px}
+.pin{position:absolute;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;border:3px solid #fff;background:var(--teal);color:#fff;font-family:var(--head);font-weight:700;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.4);opacity:.35;transition:opacity .3s, transform .3s}
+.pin.on{opacity:1;transform:translate(-50%,-50%) scale(1.15)}
+.pin.blind{background:#7B8792;opacity:1}
+.talk{margin-top:12px;display:grid;gap:8px}
+.line{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;animation:pop .35s ease-out both}
+.line .av{flex:none;width:36px;height:36px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-family:var(--head);font-weight:600}
+.line.s .av{background:#4B5B6A}
+.line b{display:block;font-size:13px;color:var(--mute);font-weight:500}
+.line span{color:var(--ink);font-size:18px}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+.panel{min-width:0}
+.where{background:var(--amber2);border-inline-start:5px solid var(--amber);border-radius:10px;padding:10px 14px;margin-bottom:16px;color:var(--ink);font-size:16px}
+.where b{font-family:var(--head)}
+.eyebrow{font-size:14px;font-weight:600;color:var(--teal)}
+.panel h2{font-family:var(--head);font-size:30px;font-weight:700;color:var(--ink);line-height:1.5;margin-bottom:8px}
+.panel p{margin-bottom:12px;max-width:62ch}
+.narr{color:var(--ink);font-size:18px}
+.btn{background:var(--teal);color:#fff;border:0;border-radius:12px;padding:12px 22px;font-weight:600;min-height:48px}
+.btn:disabled{background:#B9C3CC;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid #9AA7B3}
+.btn.amber{background:#F2C55C;color:var(--ink)}
+.bar{position:sticky;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 24px;display:flex;gap:12px;align-items:center;z-index:15}
+.bar .hint{margin-inline-end:auto;font-size:14px;color:var(--mute)}
+.opts{display:grid;gap:10px;margin:14px 0}
+.opt{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 16px;text-align:start;color:var(--ink);line-height:1.6;min-height:52px;width:100%}
+.opt:hover{border-color:var(--teal)}
+.opt.ok{border-color:var(--green);background:var(--green2)}
+.opt.mid{border-color:var(--amber);background:var(--amber2)}
+.opt.bad{border-color:var(--red);background:var(--red2)}
+.fb{border-radius:14px;padding:12px 16px;margin:10px 0;background:#E9EDF1;color:var(--ink)}
+.fb b{display:block;font-family:var(--head)}
+.fb.ok{background:var(--green2)}.fb.mid{background:var(--amber2)}.fb.bad{background:var(--red2)}
+.list{margin:0 0 12px;padding-inline-start:22px;color:var(--ink)}
+
+.who{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.who div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:15px;line-height:1.6}
+.who b{display:block;font-family:var(--head);color:var(--ink);font-size:16px}
+
+.tree{background:var(--ink);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:10px;align-items:center;color:#fff;min-height:380px}
+.node{background:#2C3B49;border:2px solid #47596A;border-radius:12px;padding:8px 16px;text-align:center;max-width:320px;animation:pop .35s ease-out both}
+.node.q{background:#fff;color:var(--ink);border-color:#F2C55C;font-weight:600}
+.node.go{background:var(--green);border-color:var(--green);font-weight:600}
+.node.alt{background:#F2C55C;border-color:#F2C55C;color:var(--ink);font-weight:600}
+.branches{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%}
+.branch{display:flex;flex-direction:column;gap:8px;align-items:center}
+.branch>.lab{font-size:14px;font-weight:600;color:#F2C55C}
+.arrow{color:#8CCBC3;line-height:1}
+.yn{display:flex;gap:10px;margin:12px 0;flex-wrap:wrap}
+
+.zonelist{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.zone{display:flex;align-items:center;gap:10px;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:10px 12px;text-align:start;color:var(--ink);min-height:48px}
+.zone i{flex:none;width:28px;height:28px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-style:normal;font-family:var(--head);font-weight:600;font-size:14px}
+.zone.on{border-color:var(--teal);background:var(--teal2)}
+.sub{display:flex;gap:6px;margin-bottom:12px}
+.sub i{flex:1;height:5px;border-radius:3px;background:var(--line)}
+.sub i.on{background:var(--teal)}
+.scan{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.scan div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center;color:var(--ink);font-family:var(--head);font-weight:600}
+.scan small{display:block;font-family:var(--sans);font-weight:400;color:var(--mute);font-size:14px}
+
+.stops{display:flex;gap:8px;margin:0 0 12px}
+.stops button{flex:1;border:2px solid var(--line);background:var(--card);border-radius:12px;padding:8px;color:var(--ink);min-height:48px;font-weight:500}
+.stops button.cur{background:var(--ink);color:#fff;border-color:var(--ink)}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.shot{position:relative;border:0;padding:0;border-radius:14px;overflow:hidden;background:#C9D1D8;aspect-ratio:4/3}
+.shot img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.shot:hover img{transform:scale(1.04)}
+.shot .st{position:absolute;inset-inline:8px;bottom:8px;background:rgba(22,33,43,.85);color:#fff;font-size:13px;font-weight:600;padding:3px 10px;border-radius:20px;text-align:center}
+.shot .st:empty{display:none}
+.shot.logged{outline:4px solid var(--green)}.shot.normal{outline:4px solid #9AA7B3}.shot.pend{outline:4px dashed var(--amber)}
+.log{list-style:none;margin:10px 0;padding:0;display:grid;gap:8px}
+.log li{background:var(--card);border:1px solid var(--line);border-inline-start:6px solid var(--teal);border-radius:10px;padding:8px 12px;font-size:15px;line-height:1.6;color:var(--ink)}
+.log li.pend{border-style:dashed;border-inline-start-color:var(--amber)}
+.log li small{display:block;color:var(--mute)}
+.count{display:flex;gap:16px;font-size:15px;font-weight:600;color:var(--ink);margin-bottom:6px;flex-wrap:wrap}
+.sheet{position:fixed;inset:0;background:rgba(22,33,43,.6);display:none;z-index:40;align-items:center;justify-content:center;padding:20px}
+.sheet.open{display:flex}
+.sheet .box{background:#fff;border-radius:18px;padding:22px;max-width:600px;width:100%;max-height:92vh;overflow:auto;animation:pop .25s ease-out both}
+.sheet .box>img{border-radius:12px;margin-bottom:12px;aspect-ratio:16/9;object-fit:cover;width:100%}
+.sheet h3{font-family:var(--head);font-size:23px;color:var(--ink);line-height:1.5}
+
+.rule{background:var(--ink);color:#fff;border-radius:16px;padding:20px 24px;margin:14px 0}
+.rule h3{font-family:var(--head);font-size:20px;color:#F2C55C}
+.rule ol{margin:8px 0 0;padding-inline-start:22px;font-size:18px;line-height:1.9}
+.res{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.res div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;color:var(--ink)}
+.res b{display:block;font-family:var(--head);font-size:26px;line-height:1.4}
+.res .good b{color:var(--green)}.res .weak b{color:var(--red)}
+
+@media (max-width:860px){
+  body{font-size:16px}
+  .top{padding:8px 14px;gap:10px}.top h1{font-size:16px}.top a{display:none}
+  .steps{padding:6px 14px}.steps small{display:none}.steps button{font-size:13px}
+  main{grid-template-columns:1fr;gap:14px;padding:14px}
+  .media{position:static}
+  .panel h2{font-size:25px}
+  .bar{padding:8px 14px}.bar .hint{display:none}.bar .btn{flex:1}
+  .sheet{align-items:flex-end;padding:0}.sheet .box{border-radius:18px 18px 0 0;max-height:88vh}
+  .who{grid-template-columns:1fr}
+  .shots{gap:8px}.shot .st{font-size:11px;inset-inline:4px;bottom:4px;padding:2px 4px}
+  .tree{min-height:0;padding:14px}.node{padding:6px 10px;font-size:15px}
+  .line span{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <h1>المحطة 1: التفقّد</h1>
+    <div class="chain" id="chain" role="img" aria-label="تقدّم الوحدة: خمس محطات"><i></i><i></i><i></i><i></i><i></i></div>
+    <span class="sp"></span>
+    <a href="guide.html">شرح المحطة شاشة بشاشة</a>
+    <span class="tag">سيناريو تدريبي</span>
+  </header>
+  <nav class="steps" id="steps" aria-label="شاشات المحطة"></nav>
+  <main>
+    <section class="media" id="media" aria-live="polite"></section>
+    <section class="panel" id="panel"></section>
+  </main>
+  <footer class="bar">
+    <span class="hint" id="hint"></span>
+    <button class="btn ghost" id="back">السابق</button>
+    <button class="btn" id="next">التالي</button>
+  </footer>
+</div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true"><div class="box" id="sheetBox"></div></div>
+
+<script>
+(function(){
+'use strict';
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const M=$('#media'), Pn=$('#panel'), nextB=$('#next'), backB=$('#back'), hint=$('#hint');
+const isMobile=()=>matchMedia('(max-width:860px)').matches;
+let timers=[]; const later=(f,ms)=>{const t=setTimeout(f,ms);timers.push(t);return t}; const clearT=()=>{timers.forEach(clearTimeout);timers=[]};
+const IMG=n=>'img/'+n+'.jpg';
+
+const ZONES=[
+ {k:'a',l:'أ',n:'الباب ونقطة التفتيش',x:'هل نقطة التفتيش ومسار الدخول في مكانهما وسليمان؟'},
+ {k:'b',l:'ب',n:'مخارج الطوارئ',x:'هل الطريق إلى المخرج مفتوح؟ اقترب وافحصه.'},
+ {k:'c',l:'ج',n:'الأجسام والمقتنيات',x:'هل هناك حقيبة أو شيء متروك دون صاحب؟'},
+ {k:'d',l:'د',n:'المرافق والبيئة',x:'هل هناك ماء على الأرض، أو إضاءة معطلة، أو شيء مكسور؟'},
+ {k:'e',l:'هـ',n:'حركة الحشود',x:'هل الناس تتحرك، أم توقفت الحركة في نقطة؟'},
+ {k:'f',l:'و',n:'السلوك',x:'هل هناك تصرف غير معتاد؟ الحكم على التصرف، لا على الشكل.'}];
+const Z=k=>ZONES.find(z=>z.k===k), ZN=z=>z.l+'. '+z.n;
+/* مواضع العناصر الستة على صورة الممر (نسبة مئوية) */
+const PINS={a:[78,62],b:[14,40],c:[60,80],d:[50,10],e:[50,58],f:[34,62]};
+
+const ITEMS={
+ a:{t:'لوحة إرشادية ساقطة بجانب نقطة التفتيش',z:'a',loc:'نقطة التفتيش، مسار الدخول',stop:0},
+ f:{t:'رجل عند الحاجز يصوّر نقطة التفتيش ولا يدخل',z:'f',loc:'الحاجز المقابل لنقطة التفتيش',stop:0},
+ n1:{t:'أسرة تمرّ من نقطة التفتيش بهدوء',stop:0,normal:true},
+ e:{t:'الحركة متوقفة عند الباب والتدفق مستمر من الساحة',z:'e',loc:'مدخل الباب، جهة الساحة',stop:1},
+ c:{t:'عربة أطفال فارغة في مسار الحركة',z:'c',loc:'الممر الداخلي، مسار الحركة',stop:1},
+ n2:{t:'شاب يدفع والده على كرسي متحرك في المسار',stop:1,normal:true},
+ d:{t:'ماء يتسرب من السقف',z:'d',loc:'الممر الداخلي، أسفل منفذ السقف',stop:2},
+ b:{t:'قاصدون افترشوا أمام مخرج الطوارئ',z:'b',loc:'مخرج الطوارئ، الممر الداخلي',stop:2},
+ n3:{t:'برادات ماء مرتبة والأرض جافة',stop:2,normal:true}
+};
+const OBS=Object.keys(ITEMS).filter(k=>!ITEMS[k].normal);
+const STOPS=['الوقفة 1: قريب','الوقفة 2: وسط','الوقفة 3: بعيد'];
+const ORDER=[['f','n1','a'],['e','c','n2'],['n3','b','d']];
+
+const st={i:0,maxI:0,done:{},tree:{y:false,n:false},sub:0,lit:new Set(),stop:0,it:{},clock:[17,38],stroller:null,blindSkips:0};
+Object.keys(ITEMS).forEach(k=>st.it[k]={seen:false,found:false,firstTry:null,classified:false,located:false,logged:false,time:null,late:false,judged:false});
+
+const SCREENS=[
+ {id:'intro',lab:'قبل أن تبدأ',dur:''},{id:'a',lab:'1. الباب هادي',dur:'0:40'},{id:'b',lab:'2. متى تبدأ؟',dur:'0:50'},
+ {id:'c',lab:'3. كيف تُنفَّذ',dur:'1:30'},{id:'d',lab:'4. الممر (تمرين)',dur:'2:30'},{id:'e',lab:'5. القاعدة',dur:'0:30'}];
+
+function renderSteps(){
+ $('#steps').innerHTML=SCREENS.map((s,i)=>`<button data-i="${i}" class="${i===st.i?'cur':i<st.i||st.done[s.id]?'done':''}" ${i>st.maxI?'disabled':''} ${i===st.i?'aria-current="step"':''}>${s.lab}${s.dur?`<small>${s.dur}</small>`:''}</button>`).join('');
+ $$('#steps button').forEach(b=>b.onclick=()=>go(+b.dataset.i));
+ const cur=$('#steps .cur'); if(cur&&cur.scrollIntoView) cur.scrollIntoView({block:'nearest',inline:'center'});
+}
+function setNext(ok,text){nextB.disabled=!ok;hint.textContent=ok?'':(text||'');}
+function complete(id){st.done[id]=true;setNext(true);}
+function go(i){
+ if(i<0||i>=SCREENS.length) return;
+ clearT(); st.i=i; st.maxI=Math.max(st.maxI,i);
+ M.innerHTML=''; Pn.innerHTML='';
+ backB.style.visibility=i===0?'hidden':'visible';
+ nextB.textContent=i===0?'ابدأ المحطة':i===SCREENS.length-1?'أعد المحطة من البداية':'التالي';
+ setNext(!!st.done[SCREENS[i].id]||i===0||i===SCREENS.length-1);
+ renderSteps(); R[SCREENS[i].id](); window.scrollTo(0,0);
+}
+nextB.onclick=()=>{ if(st.i===SCREENS.length-1){location.reload();return;} go(st.i+1); };
+backB.onclick=()=>go(st.i-1);
+function photo(name,alt){M.innerHTML=`<div class="photo" id="ph"><img src="${IMG(name)}" alt="${alt}"><span class="ai">صورة توضيحية مولَّدة</span></div><div class="talk" id="talk"></div>`;}
+function say(who,text,cls){$('#talk').insertAdjacentHTML('beforeend',`<div class="line ${cls||''}"><div class="av">${who[0]}</div><div><b>${who}</b><span>${text}</span></div></div>`);}
+const where=t=>`<div class="where"><b>أين نحن؟</b> ${t}</div>`;
+
+const R={};
+R.intro=function(){
+ photo('s1','خالد، مراقب حشود بسترة خضراء، واقف عند باب تدريبي، وخلفه زميله سالم عند نقطة التفتيش');
+ Pn.innerHTML=`<p class="eyebrow">قبل أن تبدأ</p><h2>وردية خالد عند الباب</h2>
+ <p class="narr">خالد مراقب حشود. يقف على باب تدريبي، ومعه زميله سالم. من عمله أن يمشي كل فترة في نطاق بابه ليتأكد أن كل شيء سليم. هذه المشية اسمها <b>دورية التفقّد</b>.</p>
+ <div class="who"><div><b>خالد</b>مراقب الحشود. أنت ترى الموقف بعينه.</div><div><b>سالم</b>زميله على الباب نفسه.</div><div><b>المراقب الميداني</b>مسؤولهما المباشر، على اللاسلكي.</div></div>
+ <p>في بداية الوحدة رأيت وردية خالد تتعثر: ترك الباب دون أن يتأكد أن سالماً يغطيه، ومشى دون ترتيب، ولم يسجّل ما رآه.</p>
+ <p><b style="color:var(--ink)">في هذه المحطة (6 دقائق) تصلح ذلك في خمس شاشات:</b></p>
+ <ol class="list"><li>قرار: ماذا يفعل خالد قبل أن يتحرك؟</li><li>القاعدة: متى يحق له أن يبدأ الدورية؟</li><li>الشرح: إلى ماذا ينظر، وبأي ترتيب؟</li><li>التمرين: تنفّذ الدورية بنفسك.</li><li>بطاقة القاعدة.</li></ol>`;
+};
+
+const A_OPTS=[
+ {t:'يبدأ الدورية فوراً، فالباب هادئ.',cls:'bad',v:'غير مناسب',f:'لحظة غياب خالد، يبقى الباب دون مراقب — وهذا بالضبط الخطر الذي تبحث عنه الدورية.'},
+ {t:'يُخبر سالماً وهو يتحرك، دون أن ينتظر ردّه.',cls:'mid',v:'مناسب جزئياً',f:'الإبلاغ وحده لا يعني أن الباب مغطّى. سالم مشغول، وربما لم يسمع.'},
+ {t:'يُبلغ سالماً، وينتظر تأكيد التغطية، ويتحقق من اللاسلكي.',cls:'ok',v:'مناسب',f:'هذه هي الخطوة التي تُجيز لك البدء.'}];
+R.a=function(){
+ photo('s1','خالد واقف عند الباب والممر هادئ، وسالم عند نقطة التفتيش خلفه');
+ Pn.innerHTML=where('أول لحظة في الوردية. الباب هادئ، وخالد يفكر أن يبدأ دوريته.')+`<p class="eyebrow">الشاشة 1 من 5</p><h2>الباب هادي</h2><div id="aq"><p class="narr">استمع إلى خالد، ثم قرّر مكانه.</p></div>`;
+ const ask=()=>{
+  $('#aq').innerHTML=`<p class="narr"><b>ماذا يفعل خالد أولاً؟</b></p><p style="font-size:15px">اختيارك هنا للتفكير فقط، ولا يُحتسب عليك.</p><div class="opts">${A_OPTS.map((o,i)=>`<button class="opt" data-i="${i}">${o.t}</button>`).join('')}</div><div id="afb"></div>`;
+  $$('#aq .opt').forEach(b=>b.onclick=()=>{const o=A_OPTS[+b.dataset.i];
+   $$('#aq .opt').forEach(x=>x.className='opt');b.classList.add(o.cls);
+   $('#afb').innerHTML=`<div class="fb ${o.cls}"><b>${o.v}</b>${o.f}</div><button class="btn amber" id="aok">شاهد التصرف الصحيح</button>`;
+   $('#aok').onclick=showOk;});
+ };
+ const showOk=()=>{photo('s1ok','خالد يلتفت إلى سالم ويخبره، وسالم يرفع يده مؤكداً');
+  say('خالد','«سالم، ببدأ الدورية. الباب عندك؟»');
+  later(()=>say('سالم','«أبشر، الباب عندي.»','s'),1300);
+  later(()=>complete('a'),1800);};
+ if(st.done.a){ask();return;}
+ later(()=>say('خالد','«الباب هادي… لفّة سريعة وأرجع.»'),600);
+ later(()=>{$('#ph').classList.add('freeze');$('#ph').insertAdjacentHTML('beforeend','<div class="badge"><span>توقّف المشهد: القرار لك</span></div>');ask();},2400);
+ setNext(false,'اختر ثم شاهد التصرف الصحيح');
+};
+
+R.b=function(){
+ M.innerHTML=`<div class="tree" id="tree"><div class="node q">هل معك زميل في الباب؟</div><div class="branches"><div class="branch" id="by"><span class="lab">نعم</span></div><div class="branch" id="bn"><span class="lab">لا، أنا وحدي</span></div></div></div>`;
+ Pn.innerHTML=where('رأيت ما فعله خالد في المرة الصحيحة. الآن القاعدة التي وراء تصرفه.')+`<p class="eyebrow">الشاشة 2 من 5</p><h2>متى تبدأ الدورية؟</h2>
+ <p class="narr">الجواب يتوقف على سؤال واحد: هل معك زميل يقف مكانك؟ اضغط الحالتين وشاهد الخطوات.</p>
+ <div class="yn"><button class="btn" id="ty">معي زميل</button><button class="btn ghost" id="tn">أنا وحدي</button></div><div id="bfin"></div>`;
+ const Y=[['','أبلِغه أنك ستبدأ'],['','انتظر التأكيد'],['','تحقق من اللاسلكي'],['go','ابدأ الدورية']];
+ const N=[['q','هل وصل البديل الذي يرسله المراقب الميداني؟'],['go','نعم: ابدأ الدورية'],['alt','لا: امسح بصرياً من موقعك وأبلِغ أن الدورية تعذّرت']];
+ const build=(el,arr,key)=>{el.innerHTML=el.firstElementChild.outerHTML;
+  arr.forEach((n,i)=>later(()=>{el.insertAdjacentHTML('beforeend',`<span class="arrow">▼</span><div class="node ${n[0]}">${n[1]}</div>`);
+   if(i===arr.length-1){st.tree[key]=true;fin();}},(st.done.b?0:450)*(i+1)));};
+ const fin=()=>{ if(st.tree.y&&st.tree.n){$('#bfin').innerHTML=`<div class="fb ok"><b>لا دورية قبل تأكيد التغطية.</b>وإن كنت وحدك ولم يصل بديل، فالمسح من موقعك والإبلاغ تطبيق صحيح للقاعدة، وليس تقصيراً.</div>`;complete('b');} };
+ $('#ty').onclick=()=>build($('#by'),Y,'y'); $('#tn').onclick=()=>build($('#bn'),N,'n');
+ if(st.done.b){build($('#by'),Y,'y');build($('#bn'),N,'n');} else setNext(false,'جرّب الحالتين');
+};
+
+R.c=function(){
+ photo('corridor','ممر الباب كما يراه خالد: نقطة تفتيش، مخرج طوارئ، أعمدة، وقاصدون يمشون');
+ $('#ph').insertAdjacentHTML('beforeend',ZONES.map(z=>`<span class="pin" data-k="${z.k}" style="left:${PINS[z.k][0]}%;top:${PINS[z.k][1]}%">${z.l}</span>`).join(''));
+ const pins=(lit,blind)=>$$('.pin').forEach(p=>{p.classList.toggle('on',lit.includes(p.dataset.k));p.classList.toggle('blind',(blind||[]).includes(p.dataset.k));});
+ const all=ZONES.map(z=>z.k);
+ const subs=[
+  ()=>{pins([]);return `<h2>كيف تُنفَّذ الدورية</h2><p class="narr">خالد في الممر الآن. لكن وجوده هنا ليس هو الدورية؛ الدورية فحص منتظم، ولها أربعة أغراض:</p><ol class="list"><li>أن يرى الخطر قبل أن يصير حادثة</li><li>أن يتأكد أن الباب ومحيطه جاهزان</li><li>أن يراه القاصدون فيطمئنّوا</li><li>أن يجمع ملاحظات تُعين الوردية</li></ol>`;},
+  ()=>{pins([...st.lit]);return `<h2>ستة عناصر، بالترتيب نفسه</h2><p>اضغط كل عنصر لترى مكانه في الصورة وما تبحث عنه فيه.</p><div class="zonelist">${ZONES.map(z=>`<button class="zone ${st.lit.has(z.k)?'on':''}" data-k="${z.k}"><i>${z.l}</i>${z.n}</button>`).join('')}</div><div id="zx" class="fb" style="display:none"></div>`;},
+  ()=>{pins(all);return `<h2>كيف تنظر؟</h2><p class="narr">العين المشغولة بآخر الممر تفوّت ما عند قدميها.</p><div class="scan"><div>قريب ← بعيد<small>ابدأ بما حولك ثم ما بعده</small></div><div>أرض ← أعلى<small>الأرضية أولاً ثم السقف</small></div></div><p>وعند مخرج الطوارئ لا تكفي نظرة من بعيد؛ اقترب وافحصه.</p>`;},
+  ()=>{pins(all.filter(k=>k!=='b'),['b']);return `<h2>القطاع الأعمى</h2><p class="narr">تخطّيتَ عنصراً واحداً؟ صار في نطاقك قطاع أعمى طوال الوردية.</p><p>في الصورة: العنصر الرمادي لم يُفحص، فلا أحد يعرف ما فيه. لهذا الترتيب ثابت في كل دورية.</p>`;},
+  ()=>{pins(all);return `<h2>قاعدتان قبل أن تجرّب</h2><div class="fb"><b>السلوك، لا المظهر.</b>الاشتباه يُبنى على ما يفعله الشخص، لا على شكله أو لباسه.</div><div class="fb"><b>سجّل لحظة الرصد: الوقت + الموقع.</b>ما يُكتب بعد الدورية من الذاكرة يفقد دقته.</div>`;}
+ ];
+ const draw=()=>{
+  Pn.innerHTML=where('سالم يغطي الباب، وخالد بدأ دوريته. السؤال الآن: إلى ماذا ينظر؟')+`<p class="eyebrow">الشاشة 3 من 5</p><div class="sub">${subs.map((_,i)=>`<i class="${i<=st.sub?'on':''}"></i>`).join('')}</div><div id="cbody">${subs[st.sub]()}</div>
+  <div style="display:flex;gap:10px;margin-top:8px"><button class="btn ghost" id="cprev" ${st.sub===0?'disabled':''}>رجوع</button><button class="btn" id="cnext">متابعة</button></div>`;
+  $('#cprev').onclick=()=>{st.sub--;draw();};
+  const cn=$('#cnext'); cn.onclick=()=>{ if(st.sub<subs.length-1){st.sub++;draw();} };
+  if(st.sub===subs.length-1){cn.style.display='none';complete('c');}
+  if(st.sub===1){ const chk=()=>{cn.disabled=st.lit.size<6&&!st.done.c;}; chk();
+   $$('.zone').forEach(b=>b.onclick=()=>{const z=Z(b.dataset.k);st.lit.add(z.k);b.classList.add('on');pins([...st.lit]);
+    const zx=$('#zx');zx.style.display='block';zx.innerHTML=`<b>${ZN(z)}</b>${z.x}`;chk();}); }
+ };
+ draw(); if(!st.done.c) setNext(false,'أكمل خطوات الشرح');
+};
+
+const sheet=$('#sheet'), box=$('#sheetBox');
+function openSheet(html){box.innerHTML=html;sheet.classList.add('open');box.scrollTop=0;const f=box.querySelector('button');if(f)f.focus();}
+function closeSheet(){sheet.classList.remove('open');box.innerHTML='';}
+function tick(){st.clock[1]++; if(st.clock[1]>59){st.clock[1]=0;st.clock[0]++;} return st.clock[0]+':'+String(st.clock[1]).padStart(2,'0');}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+R.d=function(){
+ const pend=()=>OBS.filter(k=>st.it[k].found&&!st.it[k].logged);
+ const unseenHere=()=>ORDER[st.stop].filter(k=>!st.it[k].judged);
+ const draw=()=>{
+  const nf=OBS.filter(k=>st.it[k].found).length, nl=OBS.filter(k=>st.it[k].logged).length;
+  M.innerHTML=`<div class="stops">${STOPS.map((s,i)=>`<button data-s="${i}" class="${i===st.stop?'cur':''}">${s}</button>`).join('')}</div>
+  <div class="shots">${ORDER[st.stop].map(k=>{const s=st.it[k],it=ITEMS[k];const cls=s.logged?'logged':s.found?'pend':s.judged&&it.normal?'normal':'';
+   const lab=s.logged?'سُجّلت':s.found?'لم تُسجَّل بعد':s.judged&&it.normal?'وضع طبيعي':'';
+   return `<button class="shot ${cls}" data-k="${k}" aria-label="مشهد من الممر"><img src="${IMG(k)}" alt="مشهد من الممر"><span class="st">${lab}</span></button>`;}).join('')}</div>
+  <p style="margin-top:10px;font-size:15px">ثلاثة مشاهد في هذه الوقفة. اضغط كل مشهد وقرّر: هل يستحق التسجيل؟ <span style="color:var(--mute)">(صور توضيحية مولَّدة)</span></p>`;
+  const items=OBS.filter(k=>st.it[k].found).map(k=>{const o=ITEMS[k],s=st.it[k],z=Z(o.z);
+   return `<li class="${s.logged?'':'pend'}">${s.logged?`<b>${s.time}</b> · ${ZN(z)}`:'<b>لم تُسجَّل بعد</b>'}<small>${o.t}${s.logged?' — '+o.loc:''}</small></li>`;}).join('');
+  Pn.innerHTML=where('الآن أنت مكان خالد. قُبيل صلاة المغرب، والتغطية مؤكَّدة. ابدأ دوريتك.')+`<p class="eyebrow">الشاشة 4 من 5: التمرين</p><h2>الممر قبل المغرب</h2>
+  <p>تمرّ على ثلاث وقفات بترتيب المسح. في الممر ست ملاحظات تستحق التسجيل، وبينها مشاهد عادية. لكل ملاحظة: <b>ارصد، حدّد العنصر، سجّل</b> قبل أن تتحرك.</p>
+  <div class="count"><span>رُصد: ${nf} من 6</span><span>سُجّل: ${nl} من 6</span><span>الساعة ${st.clock[0]}:${String(st.clock[1]).padStart(2,'0')}</span></div>
+  <p style="font-family:var(--head);color:var(--ink);font-weight:600;margin-bottom:4px">دفتر الملاحظات</p>
+  <ul class="log">${items||'<li class="pend"><small>الدفتر فارغ. ابدأ من مشاهد الوقفة الأولى.</small></li>'}</ul>
+  <button class="btn" id="dfin" style="width:100%">أنهيت الدورية</button>`;
+  $$('.stops button').forEach(b=>b.onclick=()=>moveTo(+b.dataset.s));
+  $$('.shot').forEach(b=>b.onclick=()=>open(b.dataset.k));
+  $('#dfin').onclick=finish;
+ };
+ const moveTo=(i,force)=>{ if(i===st.stop) return;
+  const p=pend();
+  if(p.length&&!force){openSheet(`<h3>لديك ملاحظة لم تُسجَّل</h3><p>ستكتبها بعد الدورية من الذاكرة؟</p><div class="opts"><button class="btn amber" id="s1">سجّل الآن</button><button class="btn ghost" id="s2">أكمل</button></div>`);
+   $('#s1').onclick=()=>{closeSheet();flow(p[0]);}; $('#s2').onclick=()=>{p.forEach(k=>st.it[k].late=true);closeSheet();moveTo(i,true);}; return;}
+  if(unseenHere().length&&i>st.stop&&force!=='blind'){openSheet(`<h3>لم تفحص كل مشاهد هذه الوقفة</h3><p>ما لا تمسحه يصير قطاعك الأعمى. ما فيه سيبقى دون رصد بقية الوردية.</p><div class="opts"><button class="btn amber" id="s1">أرجع وأمسح</button><button class="btn ghost" id="s2">أنتقل</button></div>`);
+   $('#s1').onclick=closeSheet; $('#s2').onclick=()=>{st.blindSkips++;closeSheet();moveTo(i,'blind');}; return;}
+  st.stop=i;draw();};
+ const open=k=>{const it=ITEMS[k],s=st.it[k];
+  if(s.logged||(s.judged&&it.normal)){openSheet(`<img src="${IMG(k)}" alt=""><h3>${it.t}</h3><p>${it.normal?'وضع طبيعي، لا يحتاج تسجيلاً.':'مسجّلة في الدفتر: '+ZN(Z(it.z))+' — '+it.loc}</p><button class="btn ghost" id="sx">إغلاق</button>`);$('#sx').onclick=closeSheet;return;}
+  if(s.found){flow(k);return;}
+  openSheet(`<img src="${IMG(k)}" alt="مشهد من الممر"><h3>ما تراه: ${it.t}</h3><p>هل يستحق هذا أن تسجّله في دفترك؟</p><div class="opts"><button class="opt" id="sy">نعم، أسجّله</button><button class="opt" id="sn">لا، وضع طبيعي</button></div><div id="sfb"></div>`);
+  $('#sy').onclick=()=>{ if(it.normal){ if(s.firstTry===null)s.firstTry=false; s.judged=true;$('#sfb').innerHTML=`<div class="fb mid"><b>هذا وضع طبيعي</b>ليس كل ما تراه ملاحظة. الدفتر لما يخالف المعتاد في أحد العناصر الستة.</div><button class="btn ghost" id="sx">فهمت</button>`;$('#sx').onclick=()=>{closeSheet();draw();};}
+   else {s.judged=true;s.found=true;flow(k);} };
+  $('#sn').onclick=()=>{ if(it.normal){s.judged=true;closeSheet();draw();}
+   else {s.missed=true;$('#sfb').innerHTML=`<div class="fb bad"><b>انظر مرة أخرى</b>مرّ على القائمة الستة: أي عنصر منها يمسّه هذا المشهد؟</div>`;} };
+ };
+ const flow=k=>{const o=ITEMS[k],s=st.it[k],z=Z(o.z);const im=`<img src="${IMG(k)}" alt="">`;
+  if(!s.classified){
+   let opts=ZONES; if(isMobile()){const others=shuffle(ZONES.filter(x=>x.k!==o.z)).slice(0,2);opts=ZONES.filter(x=>x.k===o.z||others.includes(x));}
+   openSheet(`${im}<p class="eyebrow">الخطوة 2 من 3: حدّد العنصر</p><h3>${o.t}</h3><p>تحت أي عنصر من القائمة الستة تسجّلها؟</p><div class="opts">${opts.map(x=>`<button class="opt" data-z="${x.k}">${ZN(x)}</button>`).join('')}</div><div id="sfb"></div><button class="btn ghost" id="sx">لاحقاً</button>`);
+   $$('#sheetBox .opt').forEach(b=>b.onclick=()=>{ if(s.firstTry===null) s.firstTry=(b.dataset.z===o.z&&!s.missed);
+    if(b.dataset.z===o.z){s.classified=true;flow(k);} else {b.classList.add('bad');b.disabled=true;$('#sfb').innerHTML=`<div class="fb bad">ليس هذا العنصر. اسأل نفسك: ما الذي يتأثر بهذا الشيء؟</div>`;}});
+   $('#sx').onclick=()=>{closeSheet();draw();}; return;}
+  if(k==='c'&&st.stroller===null){
+   const S=[{t:'أحرّكها بنفسي إلى جانب الممر.',cls:'bad',v:'خارج الصلاحية',f:'تحريك جسم متروك ليس من صلاحيتك.'},
+    {t:'أُبعد القاصدين عنها، وأبلّغ المراقب الميداني، وأسجّل دون تحريكها.',cls:'ok',v:'مناسب',f:'أبعدت الناس، وبلّغت صاحب القرار، وسجّلت دون أن تحرّكها.'},
+    {t:'أتركها. صاحبها سيرجع بعد قليل.',cls:'bad',v:'غير مناسب',f:'عربة متروكة في مسار الحركة لا تُترك دون إبلاغ وتسجيل.'}];
+   openSheet(`${im}<p class="eyebrow">قرار إضافي</p><h3>عربة فارغة في مسار الحركة. ماذا تفعل؟</h3><div class="opts">${S.map((x,i)=>`<button class="opt" data-i="${i}">${x.t}</button>`).join('')}</div><div id="sfb"></div>`);
+   $$('#sheetBox .opt').forEach(b=>b.onclick=()=>{const x=S[+b.dataset.i]; if(st.stroller===null) st.stroller=(x.cls==='ok');
+    b.classList.add(x.cls);$('#sfb').innerHTML=`<div class="fb ${x.cls}"><b>${x.v}</b>${x.f}</div>${x.cls==='ok'?'<button class="btn amber" id="sgo">متابعة التسجيل</button>':''}`;
+    const g=$('#sgo'); if(g) g.onclick=()=>flow(k);}); return;}
+  const needLoc=!isMobile()||k==='a'||k==='d';
+  if(!s.located&&needLoc){
+   const L=shuffle([o.loc,'عند الباب','في الممر']);
+   openSheet(`${im}<p class="eyebrow">الخطوة 3 من 3: سجّل</p><h3>أين بالضبط؟</h3><p>اكتب الموقع بحيث يجده غيرك دون أن يسألك.</p><div class="opts">${L.map(x=>`<button class="opt">${x}</button>`).join('')}</div><div id="sfb"></div>`);
+   $$('#sheetBox .opt').forEach(b=>b.onclick=()=>{ if(b.textContent===o.loc){s.located=true;flow(k);} else {b.classList.add('bad');b.disabled=true;$('#sfb').innerHTML=`<div class="fb bad">لن يجد أحد هذه النقطة بهذا الوصف.</div>`;}}); return;}
+  s.located=true;
+  openSheet(`<p class="eyebrow">جاهزة للتسجيل</p><h3>${o.t}</h3><p><b style="color:var(--ink)">${ZN(z)}</b><br>${o.loc}</p><div class="opts"><button class="btn amber" id="s1">سجّل الآن: الوقت + الموقع</button><button class="btn ghost" id="s2">لاحقاً</button></div>`);
+  $('#s1').onclick=()=>{s.logged=true;s.time=tick();closeSheet();draw();};
+  $('#s2').onclick=()=>{closeSheet();draw();};
+ };
+ const finish=()=>{const p=pend(), miss=OBS.filter(k=>!st.it[k].found);
+  if(p.length){openSheet(`<h3>لديك ملاحظة لم تُسجَّل</h3><p>الدورية لا تنتهي وفي رأسك ملاحظة ليست في الدفتر.</p><div class="opts"><button class="btn amber" id="s1">سجّل الآن</button></div>`);$('#s1').onclick=()=>{closeSheet();flow(p[0]);};return;}
+  if(miss.length&&!st.forceEnd){openSheet(`<h3>بقيت ${miss.length===1?'ملاحظة واحدة':miss.length+' ملاحظات'} لم تُرصد</h3><p>راجع: ${[...new Set(miss.map(k=>STOPS[ITEMS[k].stop]))].join('، ')}.</p><div class="opts"><button class="btn amber" id="s1">أرجع وأمسح</button><button class="btn ghost" id="s2">أنهي كما هي</button></div>`);
+   $('#s1').onclick=()=>{closeSheet();moveTo(ITEMS[miss[0]].stop,'blind');}; $('#s2').onclick=()=>{st.forceEnd=true;closeSheet();finish();}; return;}
+  complete('d'); go(5);
+ };
+ R.d.redraw=draw;
+ draw(); if(!st.done.d) setNext(false,'أنهِ الدورية من اللوحة');
+};
+
+R.e=function(){
+ const nf=OBS.filter(k=>st.it[k].found).length, nc=OBS.filter(k=>st.it[k].firstTry===true).length,
+  nl=OBS.filter(k=>st.it[k].logged&&!st.it[k].late).length, played=!!st.done.d;
+ photo('note','خالد يدوّن في دفتر صغير وينظر إلى ساعته');
+ say('خالد',`«سالم، خلّصت الدورية. عندي ${nf===6||!played?'ست ملاحظات مسجّلة':'ملاحظاتي مسجّلة'}.»`);
+ later(()=>say('سالم','«تمام.»','s'),1200);
+ later(()=>$('#chain').firstElementChild.classList.add('on'),1800);
+ const cell=(ok,v,l)=>`<div class="${ok?'good':'weak'}"><b>${v}</b>${l}</div>`;
+ Pn.innerHTML=where('انتهت الدورية، ورجع خالد إلى سالم ومعه ملاحظاته مكتوبة.')+`<p class="eyebrow">الشاشة 5 من 5</p><h2>القاعدة</h2>
+ <div class="rule"><h3>دورية التفقّد في أربعة أسطر</h3><ol><li>لا دورية قبل تأكيد التغطية.</li><li>ستة عناصر، بالترتيب، في كل دورية.</li><li>من القريب إلى البعيد، ومن الأرض إلى الأعلى.</li><li>سجّل لحظة الرصد: الوقت والموقع.</li></ol></div>
+ ${played?`<p><b style="color:var(--ink)">أداؤك في التمرين</b> (للتدريب، ولا يدخل في النتيجة النهائية)</p><div class="res">
+  ${cell(nf===6,nf+' من 6','ملاحظات رُصدت')}${cell(nc>=5,nc+' من 6','حُدّد عنصرها من أول مرة')}
+  ${cell(nl===nf&&nf>0,nl+' من '+nf,'سُجّلت قبل الانتقال')}${cell(st.stroller===true,st.stroller===true?'صحيح':st.stroller===false?'يحتاج مراجعة':'لم يُتخذ','قرار عربة الأطفال')}</div>`:''}
+ <p class="narr">رصدتَ ستّ ملاحظات. لكن أيّها يحتمل الانتظار إلى نهاية الوردية، وأيّها لا يحتمل دقيقة؟</p>
+ <p style="font-size:15px">هذا سؤال المحطة 2 «التصنيف»، وهي خارج هذا النموذج.</p>`;
+ st.done.e=true;
+};
+
+const reD=()=>{ if(SCREENS[st.i].id==='d'&&R.d.redraw) R.d.redraw(); };
+sheet.addEventListener('click',e=>{ if(e.target===sheet){closeSheet();reD();} });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&sheet.classList.contains('open')){closeSheet();reD();} });
+go(0);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>شرح المحطة 1 «التفقّد» شاشة بشاشة</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+<style>
+:root{--ink:#16212B;--body:#3D4A56;--mute:#6A7783;--bg:#F5F6F8;--card:#FFFFFF;--line:#DDE2E7;--teal:#0E5E57;--teal2:#E3F1EF;--amber:#B87400;--amber2:#FFF3D6;--red:#A93A2B;--red2:#FBE9E5;--green:#1F7A4D;--green2:#E4F3EA}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--body);font-family:'IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif;font-size:17px;line-height:1.85}
+h1,h2,h3{font-family:'Readex Pro','Segoe UI',Tahoma,sans-serif;color:var(--ink);line-height:1.5;margin:0}
+p{margin:0 0 12px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+header.hero{background:var(--ink);color:#E8EDF1;padding:56px 0 48px}
+header.hero h1{color:#fff;font-size:40px;font-weight:700;margin-bottom:12px}
+header.hero p{font-size:19px;max-width:62ch;color:#C5CFD8}
+.back{display:inline-block;margin-top:14px;color:#fff;background:var(--teal);padding:10px 20px;border-radius:10px;text-decoration:none;font-weight:600}
+nav.toc{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+nav.toc .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px}
+nav.toc a{white-space:nowrap;color:var(--ink);text-decoration:none;font-size:15px;font-weight:500;padding:6px 14px;border-radius:20px;background:var(--bg)}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--teal2);outline:none}
+section{padding:44px 0 8px}
+section>.wrap>h2{font-size:30px;font-weight:700;margin-bottom:6px}
+.lead{font-size:19px;color:var(--ink);max-width:68ch}
+.grid{display:grid;gap:16px;margin:18px 0}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g5{grid-template-columns:repeat(5,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.card h3{font-size:19px;font-weight:600;margin-bottom:4px}
+.card p:last-child{margin-bottom:0}
+.who{display:flex;gap:14px;align-items:flex-start}
+.av{flex:none;width:52px;height:52px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-family:'Readex Pro',sans-serif;font-weight:700;font-size:20px}
+.av.b{background:#4B5B6A}.av.c{background:var(--amber)}
+.link5 .card{border-top:5px solid var(--line);padding:14px}
+.link5 .card.on{border-top-color:var(--teal);background:var(--teal2)}
+.link5 b{display:block;font-family:'Readex Pro',sans-serif;color:var(--ink);font-size:18px}
+.link5 small{color:var(--mute);font-size:14px}
+.say{background:var(--amber2);border-inline-start:5px solid var(--amber);border-radius:10px;padding:12px 16px;margin:14px 0;color:var(--ink)}
+.say b{font-family:'Readex Pro',sans-serif}
+.screen{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:22px 0;overflow:hidden}
+.screen>header{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:14px 20px;background:var(--ink);color:#fff}
+.screen>header h3{color:#fff;font-size:21px;font-weight:600}
+.chip{font-size:13px;font-weight:600;padding:2px 12px;border-radius:20px;background:#2C3B49;color:#DCE4EA}
+.chip.t{background:var(--teal);color:#fff}
+.sbody{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:22px;padding:20px}
+.wire{background:#EEF1F4;border:2px dashed #B9C3CC;border-radius:12px;padding:14px;font-size:14px;line-height:1.6;color:var(--ink);align-self:start}
+.wire .img{background:#D5DCE3;border-radius:8px;height:120px;display:grid;place-items:center;color:#4B5B6A;text-align:center;padding:8px;margin-bottom:10px}
+.wire .btn{background:#fff;border:1.5px solid #9AA7B3;border-radius:8px;padding:6px 10px;margin-top:6px}
+.wire .btn.ok{border-color:var(--green);background:var(--green2)}
+.wire .row{display:flex;gap:6px}.wire .row>*{flex:1}
+.wire .cap{font-size:12px;color:var(--mute);margin-top:8px}
+dl{margin:0}
+dt{font-family:'Readex Pro',sans-serif;font-weight:600;color:var(--teal);font-size:15px;margin-top:12px}
+dt:first-child{margin-top:0}
+dd{margin:2px 0 0}
+dd ul{margin:4px 0 0;padding-inline-start:20px}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:1px 10px;border-radius:20px;margin-inline-end:4px}
+.tag.ok{background:var(--green2);color:var(--green)}.tag.mid{background:var(--amber2);color:var(--amber)}.tag.bad{background:var(--red2);color:var(--red)}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:16px 0;font-size:16px}
+th,td{padding:10px 14px;text-align:start;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:var(--ink);color:#fff;font-family:'Readex Pro',sans-serif;font-weight:500;font-size:15px}
+tr:last-child td{border-bottom:0}
+.tw{overflow-x:auto}
+footer{padding:36px 0 60px;color:var(--mute);font-size:15px}
+@media (max-width:820px){body{font-size:16px}header.hero h1{font-size:30px}.g2,.g3,.g5,.sbody{grid-template-columns:1fr}section>.wrap>h2{font-size:25px}}
+@media print{nav.toc,.back{display:none}body{background:#fff}.screen,.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<h1>شرح المحطة 1 «التفقّد» شاشة بشاشة</h1>
+<p>الملف ده مكتوب لحد أول مرة يسمع عن المشروع. بيشرح مين خالد، إيه اللي بيحصل، وكل شاشة المتعلّم بيشوف فيها إيه وبيعمل إيه وليه.</p>
+<a class="back" href="index.html">افتح النموذج التفاعلي</a>
+</div></header>
+<nav class="toc" aria-label="محتويات الشرح"><div class="wrap">
+<a href="#ctx">السياق</a><a href="#story">القصة</a><a href="#s1">شاشة 1</a><a href="#s2">شاشة 2</a><a href="#s3">شاشة 3</a><a href="#s4">شاشة 4</a><a href="#s5">شاشة 5</a><a href="#obs">الملاحظات الست</a><a href="#words">المصطلحات</a><a href="#open">لم يُعتمد بعد</a>
+</div></nav>
+
+<section id="ctx"><div class="wrap">
+<h2>أولًا: السياق</h2>
+<p class="lead">المتعلّم موظف اسمه الوظيفي «مراقب حشود». شغله إنه يقف على باب من أبواب الحرم وينظّم دخول الناس وخروجهم. جزء من شغله إنه يحافظ على أمان منطقة بابه.</p>
+<div class="grid g3">
+<div class="card who"><div class="av">خ</div><div><h3>خالد</h3><p>بطل القصة. مراقب حشود على باب تدريبي (باب من غير اسم حقيقي). المتعلّم بيشوف نفسه فيه.</p></div></div>
+<div class="card who"><div class="av b">س</div><div><h3>سالم</h3><p>زميل خالد على نفس الباب. لو خالد اتحرك، سالم هو اللي يفضل واقف مكانه.</p></div></div>
+<div class="card who"><div class="av c">م</div><div><h3>المراقب الميداني</h3><p>المسؤول المباشر عن خالد وسالم. بنسمع صوته على اللاسلكي بس، وهو اللي بياخد القرارات الأكبر.</p></div></div>
+</div>
+<div class="say"><b>إيه هي «الدورية»؟</b> كل فترة، المراقب بيسيب مكانه ويمشي في منطقة بابه (الممر، نقطة التفتيش، مخرج الطوارئ) يشوف لو فيه حاجة غلط: حاجة واقعة، شنطة متروكة، مياه على الأرض، زحمة واقفة، حد تصرفه غريب. اللفّة دي اسمها دورية تفقّد.</div>
+<p>الوحدة التعليمية كلها (30 دقيقة) بتعلّمه يعمل خمس حاجات ورا بعض. كل حاجة منهم «محطة»، وسمّيناهم «حلقات» في سلسلة، لأن لو واحدة اتكسرت اللي بعدها مالوش قيمة:</p>
+<div class="grid g5 link5">
+<div class="card on"><b>1. يتفقّد</b><small>يلف ويبص بطريقة منظمة. دي المحطة اللي بنشرحها هنا.</small></div>
+<div class="card"><b>2. يصنّف</b><small>يقرر: اللي شافه مستعجل ولا يستنى؟</small></div>
+<div class="card"><b>3. يبلّغ</b><small>يكلّم الشخص الصح ويقول بلاغ كامل.</small></div>
+<div class="card"><b>4. يوثّق</b><small>يكتب اللي حصل في السجل.</small></div>
+<div class="card"><b>5. يتابع</b><small>ما يسيبش الموضوع لحد ما يتقفل.</small></div>
+</div>
+</div></section>
+
+<section id="story"><div class="wrap">
+<h2>ثانيًا: القصة اللي ماشية في الوحدة</h2>
+<p class="lead">الوحدة بتبدأ بفيلم قصير اسمه «الوردية المكسورة». بنشوف فيه خالد في وردية عادية بيغلط في الخمس حاجات، غلطة ورا غلطة. بعد كده كل محطة بترجع لغلطة واحدة وتعلّم الصح بتاعها.</p>
+<div class="grid g2">
+<div class="card"><h3>الغلطة اللي المحطة 1 بتصلّحها</h3><p>الباب كان هادي، فخالد قال «ألف لفّة سريعة وأرجع» ومشى من غير ما يتأكد إن سالم واخد باله من الباب. وهو ماشي ما بصّش بترتيب، وما كتبش اللي شافه.</p></div>
+<div class="card"><h3>ليه دي غلطة؟</h3><p>خالد رايح يدوّر على مخاطر، وهو نفسه عمل خطر: ساب الباب من غير حد. واللي ما اتكتبش في وقته بيتنسي أو بيتكتب غلط.</p></div>
+</div>
+<p>المحطة 1 مدتها 6 دقايق، وبتعلّم 3 مهارات:</p>
+<div class="tw"><table>
+<tr><th>المهارة</th><th>يعني إيه بالبلدي</th><th>بتظهر في أنهي شاشة</th></tr>
+<tr><td>م1: تأمين التغطية قبل الدورية</td><td>ما تتحركش من الباب قبل ما زميلك يقول لك «الباب عندي».</td><td>شاشة 1 وشاشة 2</td></tr>
+<tr><td>م2: التفقّد المنهجي</td><td>تبص على ست حاجات محددة بنفس الترتيب كل مرة، مش على مزاجك.</td><td>شاشة 3 وشاشة 4</td></tr>
+<tr><td>م3: التسجيل الفوري</td><td>تكتب اللي شفته في لحظتها: الساعة كام، وفين بالظبط.</td><td>شاشة 3 وشاشة 4</td></tr>
+</table></div>
+<div class="say"><b>ملحوظة:</b> فيلم البداية «الوردية المكسورة» لسه ما اتكتبش. اللي فوق ملخص للفكرة عشان المحطة 1 تتفهم.</div>
+</div></section>
+
+<section><div class="wrap">
+<h2>ثالثًا: المحطة 1 شاشة بشاشة</h2>
+<p class="lead">كل شاشة تحت فيها: مخطط بسيط لشكلها، المتعلّم بيشوف إيه، بيعمل إيه، إحنا بنرد عليه بإيه، وليه عملناها كده.</p>
+
+<article class="screen" id="s1">
+<header><h3>شاشة 1: «الباب هادي»</h3><span class="chip">40 ثانية</span><span class="chip t">مهارة م1</span><span class="chip">مشهد ينتهي بسؤال</span></header>
+<div class="sbody">
+<div class="wire"><div class="img">صورة أو فيديو: خالد واقف على الباب، وسالم عند نقطة التفتيش، والدنيا هادية</div>خالد: «الباب هادي… لفّة سريعة وأرجع.»<div class="btn">يبدأ الدورية فورًا</div><div class="btn">يقول لسالم وهو ماشي</div><div class="btn ok">يقول لسالم ويستنى ردّه ويتأكد من اللاسلكي</div><div class="cap">المشهد بيقف قبل ما خالد يتحرك، والأسئلة بتظهر.</div></div>
+<dl>
+<dt>المتعلّم بيشوف إيه</dt><dd>نفس اللحظة اللي شافها في فيلم البداية: خالد بيقرر يلف لفّة. المشهد بيتجمّد قبل ما يتحرك.</dd>
+<dt>بيعمل إيه</dt><dd>بيجاوب على سؤال واحد: «خالد يعمل إيه الأول؟» ويختار من 3 اختيارات.</dd>
+<dt>بنرد عليه بإيه</dt><dd><ul>
+<li><span class="tag bad">غير مناسب</span>يبدأ فورًا: الباب هيفضل من غير حد.</li>
+<li><span class="tag mid">مناسب جزئيًا</span>يقول لسالم وهو ماشي: يمكن سالم مشغول وما سمعش.</li>
+<li><span class="tag ok">مناسب</span>يقول ويستنى الرد: دي الخطوة اللي تسمح له يبدأ.</li>
+</ul>وبعدها بنوريه المشهد الصح: خالد: «سالم، ببدأ الدورية. الباب عندك؟» سالم: «أبشر، الباب عندي.»</dd>
+<dt>ليه عملناها كده</dt><dd>بنسأله قبل ما نشرح، عشان يفكر بنفسه الأول. الإجابة هنا مش بتتحسب عليه، فمفيش خوف من الغلط.</dd>
+</dl>
+</div></article>
+
+<article class="screen" id="s2">
+<header><h3>شاشة 2: «متى تبدأ الدورية؟»</h3><span class="chip">50 ثانية</span><span class="chip t">مهارة م1</span><span class="chip">شرح برسمة</span></header>
+<div class="sbody">
+<div class="wire"><div class="btn" style="text-align:center;font-weight:600">هل معك زميل في الباب؟</div><div class="row"><div><div class="btn">نعم: بلّغه</div><div class="btn">استنى ردّه</div><div class="btn">اتأكد من اللاسلكي</div><div class="btn ok">ابدأ الدورية</div></div><div><div class="btn">لا: هل وصل بديل؟</div><div class="btn ok">وصل: ابدأ</div><div class="btn" style="border-color:var(--amber);background:var(--amber2)">ما وصلش: بص من مكانك وبلّغ إن الدورية ما تمّتش</div></div></div><div class="cap">الرسمة بتتبني خطوة خطوة لما المتعلّم يضغط.</div></div>
+<dl>
+<dt>المتعلّم بيشوف إيه</dt><dd>رسمة قرار بسيطة فيها طريقين: معاك زميل، أو لوحدك.</dd>
+<dt>بيعمل إيه</dt><dd>بيضغط على كل طريق ويشوف الخطوات بتظهر واحدة واحدة.</dd>
+<dt>القاعدة اللي بيطلع بيها</dt><dd><b>«لا دورية قبل تأكيد التغطية.»</b> ولو كان لوحده وما جاش بديل، يبص من مكانه ويبلّغ إن الدورية ما تمّتش. ده مش تقصير، ده التصرف الصح.</dd>
+<dt>ليه عملناها كده</dt><dd>القاعدة فيها «لو» و«إلا». الرسمة أوضح من فقرة مكتوبة، خصوصًا لحد ما بيحبش يقرا كتير.</dd>
+</dl>
+</div></article>
+
+<article class="screen" id="s3">
+<header><h3>شاشة 3: «كيف تُنفَّذ الدورية»</h3><span class="chip">دقيقة ونص</span><span class="chip t">م2 و م3</span><span class="chip">شرح بالصور</span></header>
+<div class="sbody">
+<div class="wire"><div class="img">صورة الممر، وعليها الست حاجات بتنوّر واحدة واحدة</div><div class="row"><div class="btn">أ. الباب ونقطة التفتيش</div><div class="btn">ب. مخارج الطوارئ</div></div><div class="row"><div class="btn">ج. الأجسام والمقتنيات</div><div class="btn">د. المرافق والبيئة</div></div><div class="row"><div class="btn">هـ. حركة الحشود</div><div class="btn">و. السلوك</div></div></div>
+<dl>
+<dt>المتعلّم بيشوف إيه</dt><dd>خالد دخل الممر. بنشرح له 4 حاجات ورا بعض:<ul>
+<li><b>الدورية ليها 4 أغراض:</b> يشوف الخطر قبل ما يبقى حادثة، يتأكد إن الباب جاهز، الناس تشوفه فتطمن، ويجمع ملاحظات تفيد الوردية.</li>
+<li><b>ست حاجات يبص عليها بالترتيب:</b> الباب ونقطة التفتيش، مخارج الطوارئ، الشنط والحاجات المتروكة، المرافق (مياه، إضاءة، أرضية)، حركة الناس، وتصرفات الناس.</li>
+<li><b>طريقة النظر:</b> من القريب للبعيد، ومن الأرض لفوق. اللي عينه على آخر الممر بيفوته اللي تحت رجله.</li>
+<li><b>قاعدتين:</b> «السلوك، لا المظهر» (نحكم على تصرف الشخص مش شكله)، و«سجّل لحظة الرصد: الوقت + الموقع».</li>
+</ul></dd>
+<dt>بيعمل إيه</dt><dd>بيضغط على كل حاجة من الستة ويشوف مكانها في الممر.</dd>
+<dt>يعني إيه «القطاع الأعمى»</dt><dd>لو نسي حاجة من الستة، الحتة دي هتفضل من غير ما حد يبص عليها طول الوردية. عشان كده الترتيب ثابت.</dd>
+<dt>ليه عملناها كده</dt><dd>ست بنود في قايمة مكتوبة بتتنسي. لما كل بند يتربط بمكان في الممر، بيفتكره وهو ماشي فعلًا.</dd>
+</dl>
+</div></article>
+
+<article class="screen" id="s4">
+<header><h3>شاشة 4: «الممر قبل المغرب» (التمرين)</h3><span class="chip">دقيقتين ونص</span><span class="chip t">م2 و م3</span><span class="chip">أهم شاشة</span></header>
+<div class="sbody">
+<div class="wire"><div class="row"><div class="btn ok">وقفة 1: قريب</div><div class="btn">وقفة 2: وسط</div><div class="btn">وقفة 3: بعيد</div></div><div class="img" style="margin-top:8px">صور من الممر: بعضها عادي وبعضها فيه حاجة غلط</div><div class="btn">دي تبع أنهي بند من الستة؟</div><div class="btn">مكانها فين بالظبط؟</div><div class="btn ok">سجّل الآن: الوقت + الموقع</div><div class="cap">دفتر الملاحظات بيتملي على الجنب.</div></div>
+<dl>
+<dt>المتعلّم بيشوف إيه</dt><dd>هو دلوقتي مكان خالد. الممر متقسم 3 وقفات (قريب، وسط، بعيد)، وفيه 6 حاجات غلط، اتنين في كل وقفة.</dd>
+<dt>بيعمل إيه (3 خطوات لكل ملاحظة)</dt><dd><ul>
+<li><b>يرصد:</b> يختار الحاجة اللي تستحق تتسجل.</li>
+<li><b>يحدد البند:</b> دي تبع أنهي واحدة من الستة؟</li>
+<li><b>يسجّل فورًا:</b> يختار وصف المكان الصح ويضغط «سجّل الآن».</li>
+</ul></dd>
+<dt>المواقف اللي بنحطه فيها</dt><dd><ul>
+<li>لو كتب المكان «عند الباب» أو «في الممر»: «لن يجد أحد هذه النقطة بهذا الوصف.»</li>
+<li>لو حاول يمشي للوقفة اللي بعدها وعنده ملاحظة ما اتسجلتش: «ستكتبها بعد الدورية من الذاكرة؟»</li>
+<li>لو مشي وساب حاجة ما شافهاش: «هذا قطاعك الأعمى.»</li>
+<li>عند عربية الأطفال الفاضية بنسأله يعمل إيه. الصح: يبعّد الناس عنها، يبلّغ المراقب الميداني، ويسجّل من غير ما يحركها. تحريكها مش من صلاحيته.</li>
+</ul></dd>
+<dt>إمتى نقول إنه نجح</dt><dd>شاف الست حاجات، حدد البند صح في 5 منهم على الأقل، سجّل كل حاجة قبل ما يتحرك، وأخد القرار الصح في العربية.</dd>
+<dt>ليه عملناها كده</dt><dd>دي أطول شاشة عن قصد. المتعلّم بيعمل الدورية بإيده بدل ما يسمع عنها.</dd>
+</dl>
+</div></article>
+
+<article class="screen" id="s5">
+<header><h3>شاشة 5: «القاعدة»</h3><span class="chip">30 ثانية</span><span class="chip t">م1 و م2 و م3</span><span class="chip">كارت للجيب</span></header>
+<div class="sbody">
+<div class="wire"><div class="img" style="height:70px">خالد رجع لسالم: «عندي ست ملاحظات مسجّلة.»</div><div class="btn ok">1. لا دورية قبل تأكيد التغطية.</div><div class="btn ok">2. ستة عناصر، بالترتيب، في كل دورية.</div><div class="btn ok">3. من القريب إلى البعيد، ومن الأرض إلى الأعلى.</div><div class="btn ok">4. سجّل لحظة الرصد: الوقت والموقع.</div></div>
+<dl>
+<dt>المتعلّم بيشوف إيه</dt><dd>خالد راجع لسالم ومعاه ملاحظاته مكتوبة. وبعدها كارت فيه القواعد الأربعة.</dd>
+<dt>بيعمل إيه</dt><dd>بيقرا الكارت ويشوف نتيجته في التمرين. أول حلقة في السلسلة بتنوّر.</dd>
+<dt>آخر جملة</dt><dd>«رصدتَ ستّ ملاحظات. لكن أيّها يحتمل الانتظار إلى نهاية الوردية، وأيّها لا يحتمل دقيقة؟» ده السؤال اللي بيفتح المحطة 2.</dd>
+<dt>ليه عملناها كده</dt><dd>الكارت هو اللي هيفضل معاه في الشغل. 4 سطور يقدر يفتكرها وهو واقف على الباب.</dd>
+</dl>
+</div></article>
+</div></section>
+
+<section id="obs"><div class="wrap">
+<h2>رابعًا: الملاحظات الست في التمرين</h2>
+<p class="lead">دي الحاجات اللي المتعلّم لازم يلاقيها في شاشة 4. كل واحدة تبع بند مختلف من الستة، عشان يمرّ على القايمة كلها.</p>
+<div class="tw"><table>
+<tr><th>الوقفة</th><th>اللي هيشوفه</th><th>تبع أنهي بند</th><th>وصف المكان الصح</th></tr>
+<tr><td>قريب</td><td>لوحة إرشادية واقعة جنب نقطة التفتيش</td><td>أ. الباب ونقطة التفتيش</td><td>نقطة التفتيش، مسار الدخول</td></tr>
+<tr><td>قريب</td><td>راجل واقف عند الحاجز بيصوّر نقطة التفتيش وما بيدخلش</td><td>و. السلوك</td><td>الحاجز المقابل لنقطة التفتيش</td></tr>
+<tr><td>وسط</td><td>الناس واقفة عند الباب والزحمة لسه جاية من الساحة</td><td>هـ. حركة الحشود</td><td>مدخل الباب، جهة الساحة</td></tr>
+<tr><td>وسط</td><td>عربية أطفال فاضية في نص الطريق</td><td>ج. الأجسام والمقتنيات</td><td>الممر الداخلي، مسار الحركة</td></tr>
+<tr><td>بعيد</td><td>مياه بتنقّط من السقف</td><td>د. المرافق والبيئة</td><td>الممر الداخلي، أسفل منفذ السقف</td></tr>
+<tr><td>بعيد</td><td>ناس فارشة وقاعدة قدام مخرج الطوارئ</td><td>ب. مخارج الطوارئ</td><td>مخرج الطوارئ، الممر الداخلي</td></tr>
+</table></div>
+<div class="say"><b>لفريق الـ visual:</b> الراجل اللي بيصوّر لازم يبقى شكله ولبسه زي باقي الناس تمامًا. اللي يلفت النظر هو تصرفه بس، لأن القاعدة «السلوك، لا المظهر».</div>
+</div></section>
+
+<section id="words"><div class="wrap">
+<h2>خامسًا: المصطلحات</h2>
+<div class="tw"><table>
+<tr><th>الكلمة</th><th>معناها</th></tr>
+<tr><td>الوحدة</td><td>الكورس الصغير كله (30 دقيقة) لجدارة واحدة في مستوى واحد. هنا: «الخدمات الأمنية»، المستوى المتوسط.</td></tr>
+<tr><td>المحطة</td><td>جزء من الوحدة بيعلّم خطوة واحدة من الخمسة. المحطة 1 هي «التفقّد».</td></tr>
+<tr><td>المهارة (م1، م2…)</td><td>تصرف محدد المتعلّم لازم يعمله. الوحدة فيها 8 مهارات، والمحطة 1 فيها أول 3.</td></tr>
+<tr><td>التغطية</td><td>إن حد يفضل واقف على الباب مكانك وانت في الدورية.</td></tr>
+<tr><td>القطاع الأعمى</td><td>الحتة اللي ما بصّتش عليها، فمحدش عارف فيها إيه.</td></tr>
+<tr><td>سيناريو تدريبي</td><td>علامة بتتحط على كل مشهد عشان واضح إنه تمثيل للتدريب، مش حدث حقيقي ولا باب حقيقي.</td></tr>
+</table></div>
+</div></section>
+
+<section id="open"><div class="wrap">
+<h2>سادسًا: حاجات لسه محتاجة اعتماد</h2>
+<div class="grid g2">
+<div class="card"><h3>من الهيئة</h3><p>شكل الزي واللاسلكي ودفتر الملاحظات، أسماء الجهات والأبواب، مدة الدورية، وقايمة التصرفات اللي تعتبر مشبوهة. لحد ما تتعتمد، كل حاجة معلّمة «سيناريو تدريبي».</p></div>
+<div class="card"><h3>من فريقنا</h3><p>شكل المشاهد النهائي (فيديو حقيقي ولا صور ولا رسوم) عند أسماء ويوستينا. الصور اللي في النموذج توضيحية بس.</p></div>
+</div>
+</div></section>
+
+<footer><div class="wrap">نصوص الحوار والقواعد منقولة من سكربت المحطة 1. الشرح بالعامية من عندنا للتوضيح الداخلي، ومش هيظهر للمتعلّم.</div></footer>
+</body>
+</html>
