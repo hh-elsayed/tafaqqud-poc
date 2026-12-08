@@ -101,6 +101,42 @@ main{flex:1;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);ga
 .scan div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center;color:var(--ink);font-family:var(--head);font-weight:600}
 .scan small{display:block;font-family:var(--sans);font-weight:400;color:var(--mute);font-size:14px}
 
+.pano{position:relative;border-radius:16px;overflow:hidden;background:#C9D1D8;aspect-ratio:16/9}
+.pscroll{height:100%;overflow-x:auto;overflow-y:hidden;direction:ltr;scrollbar-width:none;cursor:grab;-webkit-overflow-scrolling:touch}
+.pscroll::-webkit-scrollbar{display:none}
+.pw{position:relative;height:100%;aspect-ratio:1344/576;overflow:hidden}
+.pw img{width:100%;height:100%;max-width:none;user-select:none;-webkit-user-drag:none}
+.pano .ai{position:absolute;left:10px;bottom:10px;background:rgba(22,33,43,.78);color:#fff;font-size:12px;padding:1px 10px;border-radius:20px;pointer-events:none}
+.pnav{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:56px;border:0;border-radius:12px;background:rgba(22,33,43,.72);color:#fff;font-size:24px;line-height:1;z-index:3}
+.pnav.l{left:8px}.pnav.r{right:8px}
+.phint{margin-top:8px;font-size:14px;color:var(--mute);text-align:center}
+.ppin{position:absolute;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;border:3px solid #fff;background:#5B6875;color:#fff;font-family:var(--head);font-weight:700;font-size:17px;display:grid;place-items:center;box-shadow:0 2px 10px rgba(0,0,0,.5);padding:0;z-index:2}
+.ppin.next{background:#F2C55C;color:var(--ink);animation:pulse 1.4s ease-in-out infinite}
+.ppin.done{background:var(--green)}
+.ppin.show{background:var(--teal)}
+.ppin.blind{background:#2A333C;border-color:#7B8792;color:#B9C3CC}
+.ppin:disabled{cursor:default}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(242,197,92,.9),0 2px 10px rgba(0,0,0,.5)}50%{box-shadow:0 0 0 14px rgba(242,197,92,0),0 2px 10px rgba(0,0,0,.5)}}
+.band{position:absolute;left:0;right:0;height:34%;top:66%;box-shadow:0 0 0 2000px rgba(22,33,43,.62);border-block:3px solid #F2C55C;transition:top .7s ease;display:none;pointer-events:none}
+.band.on{display:block}
+.bcol{position:absolute;top:0;bottom:0;width:17%;background:rgba(22,33,43,.9);display:none;place-items:center;color:#F2C55C;font-family:var(--head);font-size:64px;font-weight:700;pointer-events:none}
+.bcol.on{display:grid}
+.zrow{display:grid;gap:8px;margin:12px 0}
+.zrow .zone{width:100%}
+.zone.next{border-color:#F2C55C;background:var(--amber2)}
+.zone.lock{opacity:.55}
+.zone .ck{margin-inline-start:auto;color:var(--green);font-weight:700}
+.chk{background:var(--teal2);border-radius:14px;padding:12px 16px;margin:10px 0;color:var(--ink)}
+.chk b{font-family:var(--head)}
+.chk ul{margin:4px 0 0;padding-inline-start:20px}
+.scap{display:grid;gap:8px;margin:12px 0}
+.scap div{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:10px 14px;color:var(--ink);opacity:.45;transition:opacity .3s,border-color .3s}
+.scap div.on{opacity:1;border-color:#F2C55C;background:var(--amber2)}
+.scap b{font-family:var(--head);display:block}
+.cardcta{display:flex;gap:14px;align-items:center;background:var(--teal2);border-radius:16px;padding:14px 18px;margin:14px 0;color:var(--ink)}
+.cardcta b{font-family:var(--head);display:block}
+.cardcta a{margin-inline-start:auto;flex:none;background:var(--teal);color:#fff;text-decoration:none;font-weight:600;border-radius:12px;padding:10px 16px;white-space:nowrap}
+
 .stops{display:flex;gap:8px;margin:0 0 12px}
 .stops button{flex:1;border:2px solid var(--line);background:var(--card);border-radius:12px;padding:8px;color:var(--ink);min-height:48px;font-weight:500}
 .stops button.cur{background:var(--ink);color:#fff;border-color:var(--ink)}
@@ -132,7 +168,8 @@ main{flex:1;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);ga
 
 @media (max-width:860px){
   body{font-size:16px}
-  .top{padding:8px 14px;gap:10px}.top h1{font-size:16px}.top a{display:none}
+  .top{padding:8px 14px;gap:8px}.top h1{font-size:15px}.top a{display:none}.top a.keep{display:inline-block;font-size:13px;padding:3px 8px}.top .tag{display:none}.chain i{width:14px}
+  .cardcta{flex-direction:column;align-items:stretch;text-align:center}.cardcta a{margin:0}.ppin{width:40px;height:40px}.pano{aspect-ratio:4/3}
   .steps{padding:6px 14px}.steps small{display:none}.steps button{font-size:13px}
   main{grid-template-columns:1fr;gap:14px;padding:14px}
   .media{position:static}
@@ -153,6 +190,7 @@ main{flex:1;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);ga
     <h1>المحطة 1: التفقّد</h1>
     <div class="chain" id="chain" role="img" aria-label="تقدّم الوحدة: خمس محطات"><i></i><i></i><i></i><i></i><i></i></div>
     <span class="sp"></span>
+    <a class="keep" href="cards.html">بطاقات سريعة</a>
     <a href="guide.html">شرح المحطة شاشة بشاشة</a>
     <span class="tag">سيناريو تدريبي</span>
   </header>
@@ -204,12 +242,12 @@ const OBS=Object.keys(ITEMS).filter(k=>!ITEMS[k].normal);
 const STOPS=['الوقفة 1: قريب','الوقفة 2: وسط','الوقفة 3: بعيد'];
 const ORDER=[['f','n1','a'],['e','c','n2'],['n3','b','d']];
 
-const st={i:0,maxI:0,done:{},tree:{y:false,n:false},sub:0,lit:new Set(),stop:0,it:{},clock:[17,38],stroller:null,blindSkips:0};
+const st={i:0,maxI:0,done:{},tree:{y:false,n:false},sub:0,lit:new Set(),scan:false,blind:null,stop:0,it:{},clock:[17,38],stroller:null,blindSkips:0};
 Object.keys(ITEMS).forEach(k=>st.it[k]={seen:false,found:false,firstTry:null,classified:false,located:false,logged:false,time:null,late:false,judged:false});
 
 const SCREENS=[
  {id:'intro',lab:'قبل أن تبدأ',dur:''},{id:'a',lab:'1. الباب هادي',dur:'0:40'},{id:'b',lab:'2. متى تبدأ؟',dur:'0:50'},
- {id:'c',lab:'3. كيف تُنفَّذ',dur:'1:30'},{id:'d',lab:'4. الممر (تمرين)',dur:'2:30'},{id:'e',lab:'5. القاعدة',dur:'0:30'}];
+ {id:'c',lab:'3. كيف تُنفَّذ',dur:'2:00'},{id:'d',lab:'4. الممر (تمرين)',dur:'2:30'},{id:'e',lab:'5. القاعدة',dur:'0:30'}];
 
 function renderSteps(){
  $('#steps').innerHTML=SCREENS.map((s,i)=>`<button data-i="${i}" class="${i===st.i?'cur':i<st.i||st.done[s.id]?'done':''}" ${i>st.maxI?'disabled':''} ${i===st.i?'aria-current="step"':''}>${s.lab}${s.dur?`<small>${s.dur}</small>`:''}</button>`).join('');
@@ -283,28 +321,80 @@ R.b=function(){
  if(st.done.b){build($('#by'),Y,'y');build($('#bn'),N,'n');} else setNext(false,'جرّب الحالتين');
 };
 
+/* مواضع العناصر الستة على البانوراما (نسبة مئوية) */
+const PP={a:[87,60],b:[71,44],c:[54,74],d:[36,72],e:[21,50],f:[9,50]};
+const ZD={
+ a:{cap:'نقطة التفتيش ومسار الدخول كما يجب أن يكونا',chk:['الحواجز في مكانها والمسار مفتوح','اللوحات الإرشادية قائمة وواضحة','الموظف في موقعه'],q:['المسار مفتوح والحواجز مصطفّة','حاجز منزوع من مكانه ترك فجوة في المسار'],ok:1},
+ b:{cap:'مخرج طوارئ والطريق إليه مفتوح',chk:['لا شيء يحجب الباب','الأرض أمامه خالية','لوحة المخرج مضيئة'],q:['صناديق مخزَّنة أمام الباب','الأرض أمام الباب خالية'],ok:0},
+ c:{cap:'حقيبة متروكة بجانب العمود ولا أحد قربها',chk:['أي شيء على الأرض دون صاحب','ما يعترض مسار الحركة','منذ متى هو هنا؟ اسأل من حوله'],q:['حقيبة على كتف صاحبها','حقيبة بجانب العمود ولا أحد قربها'],ok:1},
+ d:{cap:'برادات الماء، والأرض أمامها، والإضاءة فوقها',chk:['الأرض جافة','الإضاءة تعمل كلها','لا شيء مكسور أو متدلٍّ'],q:['فانوس مطفأ في منتصف الممر','البرادات تعمل والأرض جافة'],ok:0},
+ e:{cap:'القاصدون يدخلون من الساحة في اتجاه واحد',chk:['الحركة مستمرة','لا نقطة تتكدّس عندها الناس','لا أحد يمشي عكس الاتجاه في الزحام'],q:['الناس تمشي في اتجاه واحد بانتظام','تجمّع واقف يتزايد في منتصف المسار'],ok:1},
+ f:{cap:'رجل واقف يصوّر، والناس تمشي من حوله',chk:['ماذا يفعل الشخص، لا كيف يبدو','هل يقف طويلاً دون سبب ظاهر؟','هل تركيزه على نقطة حساسة؟'],q:['رجل يجرّب أبواباً مغلقة واحداً بعد الآخر','رجل لباسه مختلف عمّن حوله'],ok:0,why:'الحكم على التصرف. اللباس المختلف ليس ملاحظة.'}
+};
 R.c=function(){
- photo('corridor','ممر الباب كما يراه خالد: نقطة تفتيش، مخرج طوارئ، أعمدة، وقاصدون يمشون');
- $('#ph').insertAdjacentHTML('beforeend',ZONES.map(z=>`<span class="pin" data-k="${z.k}" style="left:${PINS[z.k][0]}%;top:${PINS[z.k][1]}%">${z.l}</span>`).join(''));
- const pins=(lit,blind)=>$$('.pin').forEach(p=>{p.classList.toggle('on',lit.includes(p.dataset.k));p.classList.toggle('blind',(blind||[]).includes(p.dataset.k));});
  const all=ZONES.map(z=>z.k);
+ M.innerHTML=`<div class="pano" id="ph"><div class="pscroll" id="psc"><div class="pw"><img src="${IMG('pano')}" alt="ممر الباب كاملاً: نقطة التفتيش، مخرج الطوارئ، حقيبة متروكة، برادات الماء، حركة القاصدين، ورجل واقف يصوّر" draggable="false">
+  ${ZONES.map(z=>`<button class="ppin" data-k="${z.k}" style="left:${PP[z.k][0]}%;top:${PP[z.k][1]}%" aria-label="${ZN(z)}">${z.l}</button>`).join('')}
+  <div class="band" id="band"></div><div class="bcol" id="bcol">؟</div></div></div>
+  <button class="pnav l" id="pl" aria-label="حرّك الصورة يساراً">‹</button><button class="pnav r" id="pr" aria-label="حرّك الصورة يميناً">›</button>
+  <span class="ai">صورة توضيحية مولَّدة</span></div><p class="phint">اسحب الصورة يميناً ويساراً لترى الممر كله</p>`;
+ const psc=$('#psc'), pw=psc.firstElementChild;
+ const focus=(k,smooth)=>{const x=pw.offsetWidth*PP[k][0]/100-psc.clientWidth/2; psc.scrollTo({left:x,behavior:smooth===false?'auto':'smooth'});};
+ const toEnd=()=>{psc.scrollLeft=pw.offsetWidth;};
+ const im=pw.querySelector('img'); if(im.complete) toEnd(); else im.onload=toEnd; later(toEnd,60);
+ $('#pl').onclick=()=>psc.scrollBy({left:-psc.clientWidth*.6,behavior:'smooth'});
+ $('#pr').onclick=()=>psc.scrollBy({left:psc.clientWidth*.6,behavior:'smooth'});
+ let drag=null; psc.onpointerdown=e=>{if(e.pointerType==='mouse'&&!e.target.closest('.ppin')){drag={x:e.clientX,s:psc.scrollLeft};}};
+ psc.onpointermove=e=>{if(drag){psc.scrollLeft=drag.s-(e.clientX-drag.x);}}; psc.onpointerup=psc.onpointerleave=()=>{drag=null;};
+ const nextK=()=>all.find(k=>!st.lit.has(k));
+ const pinMode=mode=>$$('.ppin').forEach(p=>{const k=p.dataset.k; p.className='ppin';
+   if(mode==='explore'){ if(st.lit.has(k)) p.classList.add('done'); else if(k===nextK()) p.classList.add('next'); p.disabled=!(st.lit.has(k)||k===nextK()); p.onclick=()=>openZone(k); }
+   else { p.disabled=true; p.onclick=null; if(mode==='show') p.classList.add('show'); if(mode==='blind') p.classList.add(k===st.blind?'blind':'done'); }});
+ const fx=()=>{$('#band').classList.remove('on');$('#bcol').classList.remove('on');};
+
+ function openZone(k){ const z=Z(k), d=ZD[k], i=all.indexOf(k); focus(k);
+  openSheet(`<img src="${IMG('z'+k)}" alt="${d.cap}"><p class="eyebrow">العنصر ${i+1} من 6</p><h3>${ZN(z)}</h3><p style="margin:6px 0 0">${z.x}</p>
+   <div class="chk"><b>في هذا العنصر تفحص:</b><ul>${d.chk.map(c=>`<li>${c}</li>`).join('')}</ul></div>
+   <p style="color:var(--ink);font-weight:600;margin-bottom:0">جرّب: أيّ الحالتين تسجّلها ملاحظة؟</p>
+   <div class="opts">${d.q.map((t,j)=>`<button class="opt" data-j="${j}">${t}</button>`).join('')}</div><div id="zfb"></div>`);
+  $$('.opt',box).forEach(o=>o.onclick=()=>{ const j=+o.dataset.j, fb=$('#zfb');
+   if(j===d.ok){ o.classList.add('ok'); $$('.opt',box).forEach(x=>x.disabled=true); st.lit.add(k);
+    const nk=nextK(); fb.innerHTML=`<div class="fb ok"><b>صحيح.</b>${d.why||'الملاحظة هي ما خرج عن وضعه الطبيعي.'}</div><button class="btn" id="zgo" style="width:100%">${nk?'العنصر التالي: '+ZN(Z(nk)):'تمّت العناصر الستة'}</button>`;
+    $('#zgo').onclick=()=>{closeSheet();draw();if(nk)focus(nk);}; $('#zgo').focus(); }
+   else { o.classList.add('bad'); fb.innerHTML=`<div class="fb bad"><b>هذه ليست ملاحظة.</b>${d.why||'هذا هو الوضع الطبيعي. ابحث عمّا خرج عنه.'}</div>`; } });
+ }
+
  const subs=[
-  ()=>{pins([]);return `<h2>كيف تُنفَّذ الدورية</h2><p class="narr">خالد في الممر الآن. لكن وجوده هنا ليس هو الدورية؛ الدورية فحص منتظم، ولها أربعة أغراض:</p><ol class="list"><li>أن يرى الخطر قبل أن يصير حادثة</li><li>أن يتأكد أن الباب ومحيطه جاهزان</li><li>أن يراه القاصدون فيطمئنّوا</li><li>أن يجمع ملاحظات تُعين الوردية</li></ol>`;},
-  ()=>{pins([...st.lit]);return `<h2>ستة عناصر، بالترتيب نفسه</h2><p>اضغط كل عنصر لترى مكانه في الصورة وما تبحث عنه فيه.</p><div class="zonelist">${ZONES.map(z=>`<button class="zone ${st.lit.has(z.k)?'on':''}" data-k="${z.k}"><i>${z.l}</i>${z.n}</button>`).join('')}</div><div id="zx" class="fb" style="display:none"></div>`;},
-  ()=>{pins(all);return `<h2>كيف تنظر؟</h2><p class="narr">العين المشغولة بآخر الممر تفوّت ما عند قدميها.</p><div class="scan"><div>قريب ← بعيد<small>ابدأ بما حولك ثم ما بعده</small></div><div>أرض ← أعلى<small>الأرضية أولاً ثم السقف</small></div></div><p>وعند مخرج الطوارئ لا تكفي نظرة من بعيد؛ اقترب وافحصه.</p>`;},
-  ()=>{pins(all.filter(k=>k!=='b'),['b']);return `<h2>القطاع الأعمى</h2><p class="narr">تخطّيتَ عنصراً واحداً؟ صار في نطاقك قطاع أعمى طوال الوردية.</p><p>في الصورة: العنصر الرمادي لم يُفحص، فلا أحد يعرف ما فيه. لهذا الترتيب ثابت في كل دورية.</p>`;},
-  ()=>{pins(all);return `<h2>قاعدتان قبل أن تجرّب</h2><div class="fb"><b>السلوك، لا المظهر.</b>الاشتباه يُبنى على ما يفعله الشخص، لا على شكله أو لباسه.</div><div class="fb"><b>سجّل لحظة الرصد: الوقت + الموقع.</b>ما يُكتب بعد الدورية من الذاكرة يفقد دقته.</div>`;}
+  ()=>{pinMode('show');return `<h2>كيف تُنفَّذ الدورية</h2><p class="narr">هذا ممر خالد كاملاً. حرّك الصورة وانظر كم فيه من تفاصيل.</p><p>وجود خالد هنا ليس هو الدورية. الدورية فحص منتظم، ولها أربعة أغراض:</p><ol class="list"><li>أن يرى الخطر قبل أن يصير حادثة</li><li>أن يتأكد أن الباب ومحيطه جاهزان</li><li>أن يراه القاصدون فيطمئنّوا</li><li>أن يجمع ملاحظات تُعين الوردية</li></ol>`;},
+  ()=>{pinMode('explore');const nk=nextK();return `<h2>ستة عناصر، بالترتيب نفسه</h2><p>افحص العناصر بترتيبها. اضغط العنصر المضيء في الصورة أو في القائمة.</p>
+   <div class="zrow">${ZONES.map(z=>{const dn=st.lit.has(z.k),nx=z.k===nk;return `<button class="zone ${dn?'on':nx?'next':'lock'}" data-k="${z.k}" ${dn||nx?'':'disabled'}><i>${z.l}</i>${z.n}${dn?'<span class="ck">✓ فُحص</span>':nx?'<span class="ck" style="color:var(--amber)">افحصه الآن</span>':''}</button>`;}).join('')}</div>`;},
+  ()=>{pinMode('show');return `<h2>كيف تنظر؟</h2><p class="narr">العين المشغولة بآخر الممر تفوّت ما عند قدميها.</p><p>في كل وقفة، امسح بعينك من الأرض إلى الأعلى. شغّل المسح وتابع الصورة.</p>
+   <button class="btn amber" id="scan">شغّل المسح</button>
+   <div class="scap" id="scap"><div><b>1. الأرض</b>ماء، أجسام متروكة، ما يعترض المسار.</div><div><b>2. مستوى الناس</b>الحركة والسلوك ونقطة التفتيش.</div><div><b>3. الأعلى</b>الإضاءة واللوحات والسقف.</div></div>
+   <p>وابدأ بالقريب ثم البعيد. وعند مخرج الطوارئ لا تكفي نظرة من بعيد؛ اقترب وافحصه.</p>`;},
+  ()=>{pinMode(st.blind?'blind':'show');return `<h2>القطاع الأعمى</h2><p class="narr">ماذا يحدث لو تخطّيتَ عنصراً واحداً؟ جرّب: اختر عنصراً وتخطَّه.</p>
+   <div class="zonelist">${ZONES.map(z=>`<button class="zone ${st.blind===z.k?'on':''}" data-k="${z.k}"><i>${z.l}</i>${z.n}</button>`).join('')}</div>
+   <div id="bx">${st.blind?blindMsg():''}</div>`;},
+  ()=>{pinMode('show');return `<h2>قاعدتان قبل أن تجرّب</h2><div class="fb"><b>السلوك، لا المظهر.</b>الاشتباه يُبنى على ما يفعله الشخص، لا على شكله أو لباسه.</div><div class="fb"><b>سجّل لحظة الرصد: الوقت + الموقع.</b>ما يُكتب بعد الدورية من الذاكرة يفقد دقته.</div><p>الآن دورك: في الشاشة التالية تنفّذ الدورية بنفسك.</p>`;}
  ];
- const draw=()=>{
+ const blindMsg=()=>`<div class="fb bad"><b>${ZN(Z(st.blind))}: لم يفحصه أحد.</b>ما فيه الآن يبقى مجهولاً حتى الدورية القادمة. لهذا الترتيب ثابت في كل دورية: لا عنصر يُتخطّى.</div>`;
+ const showBlind=()=>{const c=$('#bcol');c.style.left=Math.max(0,Math.min(83,PP[st.blind][0]-8.5))+'%';c.classList.add('on');focus(st.blind);};
+ function draw(){
+  fx();
   Pn.innerHTML=where('سالم يغطي الباب، وخالد بدأ دوريته. السؤال الآن: إلى ماذا ينظر؟')+`<p class="eyebrow">الشاشة 3 من 5</p><div class="sub">${subs.map((_,i)=>`<i class="${i<=st.sub?'on':''}"></i>`).join('')}</div><div id="cbody">${subs[st.sub]()}</div>
   <div style="display:flex;gap:10px;margin-top:8px"><button class="btn ghost" id="cprev" ${st.sub===0?'disabled':''}>رجوع</button><button class="btn" id="cnext">متابعة</button></div>`;
   $('#cprev').onclick=()=>{st.sub--;draw();};
-  const cn=$('#cnext'); cn.onclick=()=>{ if(st.sub<subs.length-1){st.sub++;draw();} };
+  const cn=$('#cnext'); cn.onclick=()=>{ if(st.sub<subs.length-1){st.sub++;draw();window.scrollTo(0,0);} };
   if(st.sub===subs.length-1){cn.style.display='none';complete('c');}
-  if(st.sub===1){ const chk=()=>{cn.disabled=st.lit.size<6&&!st.done.c;}; chk();
-   $$('.zone').forEach(b=>b.onclick=()=>{const z=Z(b.dataset.k);st.lit.add(z.k);b.classList.add('on');pins([...st.lit]);
-    const zx=$('#zx');zx.style.display='block';zx.innerHTML=`<b>${ZN(z)}</b>${z.x}`;chk();}); }
- };
+  if(st.sub===1){ cn.disabled=st.lit.size<6&&!st.done.c; $$('.zrow .zone').forEach(b=>b.onclick=()=>openZone(b.dataset.k)); const nk=nextK(); if(nk) focus(nk); }
+  if(st.sub===2){ cn.disabled=!st.scan&&!st.done.c; const band=$('#band'), caps=$$('#scap div');
+   $('#scan').onclick=()=>{ clearT(); band.classList.add('on'); const tops=['66%','33%','0%'];
+    tops.forEach((t,i)=>later(()=>{band.style.top=t;caps.forEach((c,j)=>c.classList.toggle('on',j===i));},i*1700));
+    later(()=>{band.classList.remove('on');band.style.top='66%';caps.forEach(c=>c.classList.add('on'));st.scan=true;cn.disabled=false;},5300); }; }
+  if(st.sub===3){ cn.disabled=!st.blind&&!st.done.c; if(st.blind) showBlind();
+   $$('.zonelist .zone').forEach(b=>b.onclick=()=>{st.blind=b.dataset.k;draw();}); }
+ }
+ R.c.redraw=draw;
  draw(); if(!st.done.c) setNext(false,'أكمل خطوات الشرح');
 };
 
@@ -400,15 +490,16 @@ R.e=function(){
  ${played?`<p><b style="color:var(--ink)">أداؤك في التمرين</b> (للتدريب، ولا يدخل في النتيجة النهائية)</p><div class="res">
   ${cell(nf===6,nf+' من 6','ملاحظات رُصدت')}${cell(nc>=5,nc+' من 6','حُدّد عنصرها من أول مرة')}
   ${cell(nl===nf&&nf>0,nl+' من '+nf,'سُجّلت قبل الانتقال')}${cell(st.stroller===true,st.stroller===true?'صحيح':st.stroller===false?'يحتاج مراجعة':'لم يُتخذ','قرار عربة الأطفال')}</div>`:''}
+ <div class="cardcta"><div><b>البطاقات السريعة</b>مواقف هذه المحطة وخطواتها، تفتحها من جوالك وقت الحاجة دون أن تعيد الدرس.</div><a href="cards.html">افتح البطاقات</a></div>
  <p class="narr">رصدتَ ستّ ملاحظات. لكن أيّها يحتمل الانتظار إلى نهاية الوردية، وأيّها لا يحتمل دقيقة؟</p>
  <p style="font-size:15px">هذا سؤال المحطة 2 «التصنيف»، وهي خارج هذا النموذج.</p>`;
  st.done.e=true;
 };
 
-const reD=()=>{ if(SCREENS[st.i].id==='d'&&R.d.redraw) R.d.redraw(); };
+const reD=()=>{ const id=SCREENS[st.i].id; if(R[id]&&R[id].redraw) R[id].redraw(); };
 sheet.addEventListener('click',e=>{ if(e.target===sheet){closeSheet();reD();} });
 document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&sheet.classList.contains('open')){closeSheet();reD();} });
-go(0);
+const h0=SCREENS.findIndex(x=>x.id===location.hash.slice(1)); if(h0>0){st.maxI=h0;go(h0);} else go(0);
 })();
 </script>
 </body>
