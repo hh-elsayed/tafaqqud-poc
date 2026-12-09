@@ -170,7 +170,7 @@ main.solo .panel{display:none}
 .stops button{flex:1;border:2px solid var(--line);background:var(--card);border-radius:12px;padding:8px;color:var(--ink);min-height:48px;font-weight:500}
 .stops button.cur{background:var(--ink);color:#fff;border-color:var(--ink)}
 .shots{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.shot{position:relative;border:0;padding:0;border-radius:14px;overflow:hidden;background:#C9D1D8;aspect-ratio:4/3}
+.shot{position:relative;border:0;padding:0;border-radius:14px;overflow:hidden;background:#C9D1D8;aspect-ratio:16/9}
 .shot img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
 .shot:hover img{transform:scale(1.04)}
 .shot .st{position:absolute;inset-inline:8px;bottom:8px;background:rgba(22,33,43,.85);color:#fff;font-size:13px;font-weight:600;padding:3px 10px;border-radius:20px;text-align:center}
@@ -357,7 +357,9 @@ function renderSteps(){
  $$('#steps button').forEach(b=>b.onclick=()=>go(+b.dataset.i));
  const cur=$('#steps .cur'); if(cur&&cur.scrollIntoView) cur.scrollIntoView({block:'nearest',inline:'center'});
 }
-function setNext(ok,text){nextB.disabled=!ok;hint.textContent=ok?'':(text||'');}
+const LS={get:k=>{try{return localStorage.getItem(k);}catch(e){return null;}},set:(k,v)=>{try{localStorage.setItem(k,v);}catch(e){}}};
+const DONE_KEY='tafaqqud.s1.done';
+function setNext(ok,text){ok=ok||!!st.free;nextB.disabled=!ok;hint.textContent=ok?'':(text||'');}
 function complete(id){st.done[id]=true;setNext(true);}
 function go(i){
  if(i<0||i>=SCREENS.length) return;
@@ -377,15 +379,15 @@ const where=t=>`<div class="where"><b>أين نحن؟</b> ${t}</div>`;
 const R={};
 /* مشاهد الريل: [بداية, صورة, من{x,y,s}, إلى{x,y,s}, باهت؟] والتوقيت مأخوذ من كلمات الراوي */
 const REEL=[
- [0,'s1',[30,45,1.05],[16,36,1.75]],
- [2.0,'s1',[20,40,1.7],[41,46,2.3]],
+ [0,'s1',[32,45,1.05],[29,40,1.75]],
+ [2.0,'s1',[29,42,1.7],[79,55,2.3]],
  [4.27,'corridor',[50,60,1],[52,58,1.4]],
- [11.3,'note',[46,59,2.3],[46,60,3]],
+ [11.3,'s1ok',[27,58,2.6],[27,60,3.2]],
  [15.22,'s1',[50,50,1.25],[50,50,1.05],1],
- [17.28,'s1',[18,40,1.5],[42,46,2.1],1],
+ [17.28,'s1',[29,42,1.5],[79,55,2.1],1],
  [20.7,'corridor',[20,60,1.5],[80,55,1.7],1],
- [21.95,'a',[40,60,1.1],[70,72,1.7],1],
- [23.25,'s1ok',[50,45,1],[45,40,1.3]]];
+ [21.95,'a',[60,70,1.1],[85,85,1.7],1],
+ [23.25,'s1ok',[50,48,1],[50,50,1.2]]];
 const RTAGS=[
  [0.3,2.0,'name','خالد','مراقب حشود'],[2.9,4.2,'name','سالم','زميله على الباب نفسه'],
  [8.9,11.2,'big','دورية التفقّد','مشية في نطاق الباب كل فترة'],
@@ -481,7 +483,7 @@ R.b=function(){
 
 /* مواضع العناصر الستة على البانوراما (نسبة مئوية) */
 /* [yaw, pitch] بالدرجات على صورة 360 */
-const PP={a:[124,-7],b:[79,-5],c:[24,-10],d:[-26,-11],e:[-92,-5],f:[-148,-8]};
+const PP={a:[-90,-12],b:[-45,-3],c:[7,-15],d:[58,-7],e:[141,-6],f:[105,-14]};
 const ZD={
  a:{cap:'نقطة التفتيش ومسار الدخول كما يجب أن يكونا',chk:['الحواجز في مكانها والمسار مفتوح','اللوحات الإرشادية قائمة وواضحة','الموظف في موقعه'],q:['المسار مفتوح والحواجز مصطفّة','حاجز منزوع من مكانه ترك فجوة في المسار'],ok:1},
  b:{cap:'مخرج طوارئ والطريق إليه مفتوح',chk:['لا شيء يحجب الباب','الأرض أمامه خالية','لوحة المخرج مضيئة'],q:['صناديق مخزَّنة أمام الباب','الأرض أمام الباب خالية'],ok:0},
@@ -497,7 +499,7 @@ R.c=function(){
   <span class="ai">صورة 360 توضيحية مولَّدة</span></div><p class="phint">اسحب لتلفّ حولك وتنظر لأعلى ولأسفل. قرّب بإصبعين أو بعجلة الفأرة.</p>`;
  const hsEl={}; let mode='show';
  const nextK=()=>all.find(k=>!st.lit.has(k));
- const V=pannellum.viewer('vr',{type:'equirectangular',panorama:IMG('pano360c'),autoLoad:true,showControls:false,yaw:PP.a[0],pitch:-4,hfov:isMobile()?90:105,minHfov:30,maxHfov:115,minPitch:-65,maxPitch:70,keyboardZoom:false,
+ const V=pannellum.viewer('vr',{type:'equirectangular',panorama:IMG('pano360d'),autoLoad:true,showControls:false,yaw:PP.a[0],pitch:-4,hfov:isMobile()?90:105,minHfov:30,maxHfov:115,minPitch:-65,maxPitch:70,keyboardZoom:false,
   strings:{loadingLabel:'جارٍ التحميل...'},
   hotSpots:ZONES.map(z=>({id:z.k,yaw:PP[z.k][0],pitch:PP[z.k][1],cssClass:'hs',
    createTooltipFunc:d=>{d.textContent=z.l;d.setAttribute('role','button');d.setAttribute('aria-label',ZN(z));hsEl[z.k]=d;},
@@ -653,13 +655,20 @@ R.e=function(){
  <div class="cardcta"><div><b>البطاقات السريعة</b>مواقف هذه المحطة وخطواتها، تفتحها من جوالك وقت الحاجة دون أن تعيد الدرس.</div><a href="cards.html">افتح البطاقات</a></div>
  <p class="narr">رصدتَ ستّ ملاحظات. لكن أيّها يحتمل الانتظار إلى نهاية الوردية، وأيّها لا يحتمل دقيقة؟</p>
  <p style="font-size:15px">هذا سؤال المحطة 2 «التصنيف»، وهي خارج هذا النموذج.</p>`;
- st.done.e=true;
+ st.done.e=true; if(played) LS.set(DONE_KEY,'1');
 };
 
 const reD=()=>{ const id=SCREENS[st.i].id; if(R[id]&&R[id].redraw) R[id].redraw(); };
-sheet.addEventListener('click',e=>{ if(e.target===sheet){closeSheet();reD();} });
-document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&sheet.classList.contains('open')){closeSheet();reD();} });
+sheet.addEventListener('click',e=>{ if(e.target===sheet&&!st.asking){closeSheet();reD();} });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&sheet.classList.contains('open')&&!st.asking){closeSheet();reD();} });
 const h0=SCREENS.findIndex(x=>x.id===location.hash.slice(1)); if(h0>0){st.maxI=h0;go(h0);} else go(0);
+/* من الرحلة الثانية فصاعداً: يختار المتدرب طريقة السير قبل أن يبدأ */
+if(h0<=0&&LS.get(DONE_KEY)==='1'){ st.asking=true;
+ openSheet(`<p class="eyebrow">أتممتَ هذه المحطة من قبل</p><h3>كيف تودّ أن تعيد الرحلة؟</h3><p>اختر الطريقة التي تناسبك هذه المرة.</p>
+ <div class="opts"><button class="opt" id="mOrd"><b>بالترتيب، خطوة بخطوة</b><br><span style="color:var(--mute);font-size:14px">تُفتح المحطات واحدة بعد الأخرى، كما في المرة الأولى.</span></button>
+ <button class="opt" id="mFree"><b>تنقّل حر</b><br><span style="color:var(--mute);font-size:14px">كل المحطات مفتوحة، وتنتقل إلى أيّ منها مباشرة.</span></button></div>`);
+ const pick=free=>{st.asking=false;st.free=free;closeSheet();if(free){st.maxI=SCREENS.length-1;renderSteps();setNext(true);}};
+ $('#mOrd').onclick=()=>pick(false); $('#mFree').onclick=()=>pick(true); }
 })();
 </script>
 </body>
