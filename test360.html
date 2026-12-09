@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تجربة 360: مقارنة</title>
+<link rel="stylesheet" href="lib/pannellum.css">
+<script src="lib/pannellum.js"></script>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:'Segoe UI',Tahoma,sans-serif;background:#16212B;color:#fff;display:flex;flex-direction:column}
+.bar{display:flex;gap:8px;padding:10px 14px;align-items:center;flex-wrap:wrap}
+.bar b{font-size:16px;margin-inline-end:8px}
+.bar button{font:inherit;border:2px solid #4B5B6A;background:transparent;color:#fff;border-radius:10px;padding:8px 14px;min-height:44px;cursor:pointer}
+.bar button.on{background:#F2C55C;border-color:#F2C55C;color:#16212B;font-weight:700}
+.note{padding:0 14px 10px;font-size:14px;color:#C9D3DB;line-height:1.7}
+.stage{position:relative;flex:1;min-height:320px}
+#vr{position:absolute;inset:0;direction:ltr}
+.z{position:absolute;right:12px;top:12px;display:grid;gap:6px;z-index:3}
+.z button{width:46px;height:46px;border:0;border-radius:12px;background:rgba(22,33,43,.8);color:#fff;font-size:22px;cursor:pointer}
+.fov{position:absolute;left:12px;bottom:12px;background:rgba(22,33,43,.8);border-radius:20px;padding:2px 12px;font-size:13px;z-index:3;direction:ltr}
+</style>
+</head>
+<body>
+<div class="bar"><b>تجربة 360</b>
+ <button data-v="a">1. الحالية</button>
+ <button data-v="b">2. نفس الصورة مضبوطة</button>
+ <button data-v="c">3. صورة جديدة أوسع</button>
+</div>
+<p class="note" id="note"></p>
+<div class="stage"><div id="vr"></div>
+ <div class="z"><button id="zi" aria-label="تكبير">+</button><button id="zo" aria-label="تصغير">−</button></div>
+ <span class="fov" id="fov"></span>
+</div>
+<script>
+const VER={
+ a:{img:'img/pano360.jpg',hfov:100,min:35,max:110,minP:-55,maxP:60,note:'النسخة المنشورة الآن: الصورة مقصوصة من أعلى وأسفل، وزاوية الرؤية 100 درجة.'},
+ b:{img:'img/pano360b.jpg',hfov:110,min:30,max:120,minP:-70,maxP:75,note:'الصورة نفسها كاملة دون قصّ (إسقاط مضبوط)، وتبدأ بزاوية أوسع 110 درجة، والتكبير يصل أقرب.'},
+ c:{img:'img/pano360c.jpg',hfov:110,min:30,max:120,minP:-70,maxP:75,note:'صورة جديدة: قاعة أوسع والعناصر أبعد عن الكاميرا، بالإسقاط المضبوط وزاوية 110 درجة.'}
+};
+let V=null,cur=null;
+function show(k){ const o=VER[k]; let y=0,p=-5; if(V){y=V.getYaw();p=V.getPitch();V.destroy();}
+ cur=k; document.querySelectorAll('.bar button').forEach(b=>b.classList.toggle('on',b.dataset.v===k));
+ document.getElementById('note').textContent=o.note;
+ V=pannellum.viewer('vr',{type:'equirectangular',panorama:o.img+'?v=3',autoLoad:true,showControls:false,yaw:y,pitch:p,hfov:o.hfov,minHfov:o.min,maxHfov:o.max,minPitch:o.minP,maxPitch:o.maxP,keyboardZoom:false,strings:{loadingLabel:'جارٍ التحميل...'}});
+}
+document.querySelectorAll('.bar button').forEach(b=>b.onclick=()=>show(b.dataset.v));
+document.getElementById('zi').onclick=()=>V.setHfov(V.getHfov()-15);
+document.getElementById('zo').onclick=()=>V.setHfov(V.getHfov()+15);
+setInterval(()=>{ if(V) document.getElementById('fov').textContent='FOV '+Math.round(V.getHfov())+'°'; },300);
+show(location.hash.slice(1) in VER?location.hash.slice(1):'b');
+</script>
+</body>
+</html>
