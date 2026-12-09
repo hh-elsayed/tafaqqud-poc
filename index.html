@@ -6,6 +6,8 @@
 <title>المحطة 1: التفقّد — نموذج أولي</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="lib/pannellum.css">
+<script src="lib/pannellum.js"></script>
 <style>
 :root{--ink:#16212B;--body:#3D4A56;--mute:#6A7783;--bg:#F5F6F8;--card:#FFFFFF;--line:#DDE2E7;--teal:#0E5E57;--teal2:#E3F1EF;--amber:#B87400;--amber2:#FFF3D6;--red:#A93A2B;--red2:#FBE9E5;--green:#1F7A4D;--green2:#E4F3EA;
 --head:'Readex Pro','Segoe UI',Tahoma,sans-serif;--sans:'IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif}
@@ -121,6 +123,19 @@ main{flex:1;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);ga
 .band.on{display:block}
 .bcol{position:absolute;top:0;bottom:0;width:17%;background:rgba(22,33,43,.9);display:none;place-items:center;color:#F2C55C;font-family:var(--head);font-size:64px;font-weight:700;pointer-events:none}
 .bcol.on{display:grid}
+.vr{position:absolute;inset:0;direction:ltr}
+.pano .pnlm-container{font-family:inherit;background:#C9D1D8}
+.pano .pnlm-load-box{background:rgba(22,33,43,.8);border-radius:12px}
+.hs{left:0;top:0;width:44px;height:44px;margin:0;border-radius:50%;border:3px solid #fff;background:#5B6875;color:#fff;font-family:var(--head);font-weight:700;font-size:17px;display:grid;place-items:center;box-shadow:0 2px 10px rgba(0,0,0,.5);cursor:pointer;line-height:1}
+.hs.next{background:#F2C55C;color:var(--ink);animation:pulse 1.4s ease-in-out infinite}
+.hs.done{background:var(--green)}
+.hs.show{background:var(--teal);cursor:default}
+.hs.lockd{opacity:.6;cursor:default}
+.hs.blindspot{width:280px;height:280px;margin:0;border:0;background:radial-gradient(closest-side,rgba(22,33,43,.97) 58%,rgba(22,33,43,0));color:#F2C55C;font-size:64px;box-shadow:none;cursor:default;pointer-events:none;opacity:1}
+.vrbtns{position:absolute;right:10px;top:10px;display:grid;gap:6px;z-index:3}
+.vrbtns button{width:44px;height:44px;border:0;border-radius:12px;background:rgba(22,33,43,.78);color:#fff;font-size:22px;line-height:1;padding:0}
+.pano:fullscreen{border-radius:0;aspect-ratio:auto;width:100vw;height:100vh}
+
 .zrow{display:grid;gap:8px;margin:12px 0}
 .zrow .zone{width:100%}
 .zone.next{border-color:#F2C55C;background:var(--amber2)}
@@ -258,7 +273,7 @@ function setNext(ok,text){nextB.disabled=!ok;hint.textContent=ok?'':(text||'');}
 function complete(id){st.done[id]=true;setNext(true);}
 function go(i){
  if(i<0||i>=SCREENS.length) return;
- clearT(); st.i=i; st.maxI=Math.max(st.maxI,i);
+ clearT(); if(R.c&&R.c.viewer){try{R.c.viewer.destroy();}catch(e){} R.c.viewer=null;} st.i=i; st.maxI=Math.max(st.maxI,i);
  M.innerHTML=''; Pn.innerHTML='';
  backB.style.visibility=i===0?'hidden':'visible';
  nextB.textContent=i===0?'ابدأ المحطة':i===SCREENS.length-1?'أعد المحطة من البداية':'التالي';
@@ -322,7 +337,8 @@ R.b=function(){
 };
 
 /* مواضع العناصر الستة على البانوراما (نسبة مئوية) */
-const PP={a:[87,60],b:[71,44],c:[54,74],d:[36,72],e:[21,50],f:[9,50]};
+/* [yaw, pitch] بالدرجات على صورة 360 */
+const PP={a:[133,-20],b:[84,-6],c:[26,-32],d:[-27,-16],e:[-100,-9],f:[-160,-11]};
 const ZD={
  a:{cap:'نقطة التفتيش ومسار الدخول كما يجب أن يكونا',chk:['الحواجز في مكانها والمسار مفتوح','اللوحات الإرشادية قائمة وواضحة','الموظف في موقعه'],q:['المسار مفتوح والحواجز مصطفّة','حاجز منزوع من مكانه ترك فجوة في المسار'],ok:1},
  b:{cap:'مخرج طوارئ والطريق إليه مفتوح',chk:['لا شيء يحجب الباب','الأرض أمامه خالية','لوحة المخرج مضيئة'],q:['صناديق مخزَّنة أمام الباب','الأرض أمام الباب خالية'],ok:0},
@@ -333,26 +349,27 @@ const ZD={
 };
 R.c=function(){
  const all=ZONES.map(z=>z.k);
- M.innerHTML=`<div class="pano" id="ph"><div class="pscroll" id="psc"><div class="pw"><img src="${IMG('pano')}" alt="ممر الباب كاملاً: نقطة التفتيش، مخرج الطوارئ، حقيبة متروكة، برادات الماء، حركة القاصدين، ورجل واقف يصوّر" draggable="false">
-  ${ZONES.map(z=>`<button class="ppin" data-k="${z.k}" style="left:${PP[z.k][0]}%;top:${PP[z.k][1]}%" aria-label="${ZN(z)}">${z.l}</button>`).join('')}
-  <div class="band" id="band"></div><div class="bcol" id="bcol">؟</div></div></div>
-  <button class="pnav l" id="pl" aria-label="حرّك الصورة يساراً">‹</button><button class="pnav r" id="pr" aria-label="حرّك الصورة يميناً">›</button>
-  <span class="ai">صورة توضيحية مولَّدة</span></div><p class="phint">اسحب الصورة يميناً ويساراً لترى الممر كله</p>`;
- const psc=$('#psc'), pw=psc.firstElementChild;
- const focus=(k,smooth)=>{const x=pw.offsetWidth*PP[k][0]/100-psc.clientWidth/2; psc.scrollTo({left:x,behavior:smooth===false?'auto':'smooth'});};
- const toEnd=()=>{psc.scrollLeft=pw.offsetWidth;};
- const im=pw.querySelector('img'); if(im.complete) toEnd(); else im.onload=toEnd; later(toEnd,60);
- $('#pl').onclick=()=>psc.scrollBy({left:-psc.clientWidth*.6,behavior:'smooth'});
- $('#pr').onclick=()=>psc.scrollBy({left:psc.clientWidth*.6,behavior:'smooth'});
- let drag=null; psc.onpointerdown=e=>{if(e.pointerType==='mouse'&&!e.target.closest('.ppin')){drag={x:e.clientX,s:psc.scrollLeft};}};
- psc.onpointermove=e=>{if(drag){psc.scrollLeft=drag.s-(e.clientX-drag.x);}}; psc.onpointerup=psc.onpointerleave=()=>{drag=null;};
+ M.innerHTML=`<div class="pano" id="ph"><div class="vr" id="vr" aria-label="صورة 360 درجة لممر الباب: نقطة التفتيش، مخرج الطوارئ، حقيبة متروكة، برادات الماء، حركة القاصدين، ورجل واقف يصوّر"></div>
+  <div class="vrbtns"><button id="zi" aria-label="تكبير">+</button><button id="zo" aria-label="تصغير">−</button><button id="fs" aria-label="ملء الشاشة">⛶</button></div>
+  <span class="ai">صورة 360 توضيحية مولَّدة</span></div><p class="phint">اسحب لتلفّ حولك وتنظر لأعلى ولأسفل. قرّب بإصبعين أو بعجلة الفأرة.</p>`;
+ const hsEl={}; let mode='show';
  const nextK=()=>all.find(k=>!st.lit.has(k));
- const pinMode=mode=>$$('.ppin').forEach(p=>{const k=p.dataset.k; p.className='ppin';
-   if(mode==='explore'){ if(st.lit.has(k)) p.classList.add('done'); else if(k===nextK()) p.classList.add('next'); p.disabled=!(st.lit.has(k)||k===nextK()); p.onclick=()=>openZone(k); }
-   else { p.disabled=true; p.onclick=null; if(mode==='show') p.classList.add('show'); if(mode==='blind') p.classList.add(k===st.blind?'blind':'done'); }});
- const fx=()=>{$('#band').classList.remove('on');$('#bcol').classList.remove('on');};
+ const V=pannellum.viewer('vr',{type:'equirectangular',panorama:IMG('pano360'),autoLoad:true,showControls:false,yaw:PP.a[0],pitch:-6,hfov:isMobile()?85:100,minHfov:35,maxHfov:110,minPitch:-55,maxPitch:60,keyboardZoom:false,
+  strings:{loadingLabel:'جارٍ التحميل...'},
+  hotSpots:ZONES.map(z=>({id:z.k,yaw:PP[z.k][0],pitch:PP[z.k][1],cssClass:'hs',
+   createTooltipFunc:d=>{d.textContent=z.l;d.setAttribute('role','button');d.setAttribute('aria-label',ZN(z));hsEl[z.k]=d;},
+   clickHandlerFunc:()=>{ if(mode==='explore'&&(st.lit.has(z.k)||z.k===nextK())) openZone(z.k); }}))});
+ R.c.viewer=V;
+ const focus=k=>{try{V.lookAt(PP[k][1]+6,PP[k][0],undefined,900);}catch(e){}};
+ $('#zi').onclick=()=>V.setHfov(V.getHfov()-15); $('#zo').onclick=()=>V.setHfov(V.getHfov()+15); $('#fs').onclick=()=>V.toggleFullscreen();
+ const pinMode=m=>{mode=m; all.forEach(k=>{const d=hsEl[k]; if(!d) return; let c='pnlm-hotspot-base hs';
+   if(m==='explore') c+=st.lit.has(k)?' done':k===nextK()?' next':' lockd';
+   else if(m==='blind') c+=k===st.blind?' lockd':' done'; else c+=' show';
+   d.className=c;});};
+ V.on('load',()=>pinMode(mode));
+ const fx=()=>{try{V.removeHotSpot('blind');}catch(e){}};
 
- function openZone(k){ const z=Z(k), d=ZD[k], i=all.indexOf(k); focus(k);
+ function openZone(k){ const z=Z(k), d=ZD[k], i=all.indexOf(k); if(document.fullscreenElement) document.exitFullscreen(); focus(k);
   openSheet(`<img src="${IMG('z'+k)}" alt="${d.cap}"><p class="eyebrow">العنصر ${i+1} من 6</p><h3>${ZN(z)}</h3><p style="margin:6px 0 0">${z.x}</p>
    <div class="chk"><b>في هذا العنصر تفحص:</b><ul>${d.chk.map(c=>`<li>${c}</li>`).join('')}</ul></div>
    <p style="color:var(--ink);font-weight:600;margin-bottom:0">جرّب: أيّ الحالتين تسجّلها ملاحظة؟</p>
@@ -365,10 +382,10 @@ R.c=function(){
  }
 
  const subs=[
-  ()=>{pinMode('show');return `<h2>كيف تُنفَّذ الدورية</h2><p class="narr">هذا ممر خالد كاملاً. حرّك الصورة وانظر كم فيه من تفاصيل.</p><p>وجود خالد هنا ليس هو الدورية. الدورية فحص منتظم، ولها أربعة أغراض:</p><ol class="list"><li>أن يرى الخطر قبل أن يصير حادثة</li><li>أن يتأكد أن الباب ومحيطه جاهزان</li><li>أن يراه القاصدون فيطمئنّوا</li><li>أن يجمع ملاحظات تُعين الوردية</li></ol>`;},
+  ()=>{pinMode('show');return `<h2>كيف تُنفَّذ الدورية</h2><p class="narr">هذا ممر خالد كاملاً. لفّ حولك، وانظر لأعلى ولأسفل، وقرّب الصورة. انظر كم فيه من تفاصيل.</p><p>وجود خالد هنا ليس هو الدورية. الدورية فحص منتظم، ولها أربعة أغراض:</p><ol class="list"><li>أن يرى الخطر قبل أن يصير حادثة</li><li>أن يتأكد أن الباب ومحيطه جاهزان</li><li>أن يراه القاصدون فيطمئنّوا</li><li>أن يجمع ملاحظات تُعين الوردية</li></ol>`;},
   ()=>{pinMode('explore');const nk=nextK();return `<h2>ستة عناصر، بالترتيب نفسه</h2><p>افحص العناصر بترتيبها. اضغط العنصر المضيء في الصورة أو في القائمة.</p>
    <div class="zrow">${ZONES.map(z=>{const dn=st.lit.has(z.k),nx=z.k===nk;return `<button class="zone ${dn?'on':nx?'next':'lock'}" data-k="${z.k}" ${dn||nx?'':'disabled'}><i>${z.l}</i>${z.n}${dn?'<span class="ck">✓ فُحص</span>':nx?'<span class="ck" style="color:var(--amber)">افحصه الآن</span>':''}</button>`;}).join('')}</div>`;},
-  ()=>{pinMode('show');return `<h2>كيف تنظر؟</h2><p class="narr">العين المشغولة بآخر الممر تفوّت ما عند قدميها.</p><p>في كل وقفة، امسح بعينك من الأرض إلى الأعلى. شغّل المسح وتابع الصورة.</p>
+  ()=>{pinMode('show');return `<h2>كيف تنظر؟</h2><p class="narr">العين المشغولة بآخر الممر تفوّت ما عند قدميها.</p><p>في كل وقفة، امسح بعينك من الأرض إلى الأعلى. شغّل المسح وتابع الصورة وهي تتحرك.</p>
    <button class="btn amber" id="scan">شغّل المسح</button>
    <div class="scap" id="scap"><div><b>1. الأرض</b>ماء، أجسام متروكة، ما يعترض المسار.</div><div><b>2. مستوى الناس</b>الحركة والسلوك ونقطة التفتيش.</div><div><b>3. الأعلى</b>الإضاءة واللوحات والسقف.</div></div>
    <p>وابدأ بالقريب ثم البعيد. وعند مخرج الطوارئ لا تكفي نظرة من بعيد؛ اقترب وافحصه.</p>`;},
@@ -378,7 +395,7 @@ R.c=function(){
   ()=>{pinMode('show');return `<h2>قاعدتان قبل أن تجرّب</h2><div class="fb"><b>السلوك، لا المظهر.</b>الاشتباه يُبنى على ما يفعله الشخص، لا على شكله أو لباسه.</div><div class="fb"><b>سجّل لحظة الرصد: الوقت + الموقع.</b>ما يُكتب بعد الدورية من الذاكرة يفقد دقته.</div><p>الآن دورك: في الشاشة التالية تنفّذ الدورية بنفسك.</p>`;}
  ];
  const blindMsg=()=>`<div class="fb bad"><b>${ZN(Z(st.blind))}: لم يفحصه أحد.</b>ما فيه الآن يبقى مجهولاً حتى الدورية القادمة. لهذا الترتيب ثابت في كل دورية: لا عنصر يُتخطّى.</div>`;
- const showBlind=()=>{const c=$('#bcol');c.style.left=Math.max(0,Math.min(83,PP[st.blind][0]-8.5))+'%';c.classList.add('on');focus(st.blind);};
+ const showBlind=()=>{const k=st.blind; V.addHotSpot({id:'blind',yaw:PP[k][0],pitch:PP[k][1],cssClass:'hs blindspot',createTooltipFunc:d=>{d.textContent='؟';}}); focus(k);};
  function draw(){
   fx();
   Pn.innerHTML=where('سالم يغطي الباب، وخالد بدأ دوريته. السؤال الآن: إلى ماذا ينظر؟')+`<p class="eyebrow">الشاشة 3 من 5</p><div class="sub">${subs.map((_,i)=>`<i class="${i<=st.sub?'on':''}"></i>`).join('')}</div><div id="cbody">${subs[st.sub]()}</div>
@@ -387,10 +404,10 @@ R.c=function(){
   const cn=$('#cnext'); cn.onclick=()=>{ if(st.sub<subs.length-1){st.sub++;draw();window.scrollTo(0,0);} };
   if(st.sub===subs.length-1){cn.style.display='none';complete('c');}
   if(st.sub===1){ cn.disabled=st.lit.size<6&&!st.done.c; $$('.zrow .zone').forEach(b=>b.onclick=()=>openZone(b.dataset.k)); const nk=nextK(); if(nk) focus(nk); }
-  if(st.sub===2){ cn.disabled=!st.scan&&!st.done.c; const band=$('#band'), caps=$$('#scap div');
-   $('#scan').onclick=()=>{ clearT(); band.classList.add('on'); const tops=['66%','33%','0%'];
-    tops.forEach((t,i)=>later(()=>{band.style.top=t;caps.forEach((c,j)=>c.classList.toggle('on',j===i));},i*1700));
-    later(()=>{band.classList.remove('on');band.style.top='66%';caps.forEach(c=>c.classList.add('on'));st.scan=true;cn.disabled=false;},5300); }; }
+  if(st.sub===2){ cn.disabled=!st.scan&&!st.done.c; const caps=$$('#scap div');
+   $('#scan').onclick=()=>{ clearT(); const y=V.getYaw();
+    [-40,-5,38].forEach((p,i)=>later(()=>{V.lookAt(p,y,95,1100);caps.forEach((c,j)=>c.classList.toggle('on',j===i));},i*1900));
+    later(()=>{V.lookAt(-5,y,undefined,900);caps.forEach(c=>c.classList.add('on'));st.scan=true;cn.disabled=false;},5900); }; }
   if(st.sub===3){ cn.disabled=!st.blind&&!st.done.c; if(st.blind) showBlind();
    $$('.zonelist .zone').forEach(b=>b.onclick=()=>{st.blind=b.dataset.k;draw();}); }
  }
