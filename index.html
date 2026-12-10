@@ -304,6 +304,7 @@ const M=$('#media'), Pn=$('#panel'), nextB=$('#next'), backB=$('#back'), hint=$(
 const isMobile=()=>matchMedia('(max-width:860px)').matches;
 let timers=[]; const later=(f,ms)=>{const t=setTimeout(f,ms);timers.push(t);return t}; const clearT=()=>{timers.forEach(clearTimeout);timers=[]};
 const IMG=n=>'img/'+n+'.jpg';
+const PANO=(()=>{let m=4096;try{const g=document.createElement('canvas').getContext('webgl');m=g.getParameter(g.MAX_TEXTURE_SIZE);}catch(e){}return (m>=8192&&!isMobile())?'pano360f':'pano360f_4k';})();
 
 const ZONES=[
  {k:'a',l:'أ',n:'الباب ونقطة التفتيش',x:'هل نقطة التفتيش ومسار الدخول في مكانهما وسليمان؟'},
@@ -499,7 +500,7 @@ R.c=function(){
   <span class="ai">صورة 360 توضيحية مولَّدة</span></div><p class="phint">اسحب لتلفّ حولك وتنظر لأعلى ولأسفل. قرّب بإصبعين أو بعجلة الفأرة.</p>`;
  const hsEl={}; let mode='show';
  const nextK=()=>all.find(k=>!st.lit.has(k));
- const V=pannellum.viewer('vr',{type:'equirectangular',panorama:IMG('pano360d'),autoLoad:true,showControls:false,yaw:PP.a[0],pitch:-4,hfov:isMobile()?90:105,minHfov:30,maxHfov:115,minPitch:-65,maxPitch:70,keyboardZoom:false,
+ const V=pannellum.viewer('vr',{type:'equirectangular',panorama:IMG(PANO),autoLoad:true,showControls:false,yaw:PP.a[0],pitch:-4,hfov:isMobile()?90:105,minHfov:30,maxHfov:115,minPitch:-65,maxPitch:70,keyboardZoom:false,
   strings:{loadingLabel:'جارٍ التحميل...'},
   hotSpots:ZONES.map(z=>({id:z.k,yaw:PP[z.k][0],pitch:PP[z.k][1],cssClass:'hs',
    createTooltipFunc:d=>{d.textContent=z.l;d.setAttribute('role','button');d.setAttribute('aria-label',ZN(z));hsEl[z.k]=d;},
